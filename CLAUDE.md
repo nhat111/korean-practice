@@ -120,6 +120,10 @@ Korean either.
   (`src/data/content.test.ts` validates every file, unique ids, and for emails that each
   `corrections[].wrong` is an exact substring of `draft`). At runtime, invalid items are
   skipped with a console warning instead of breaking the app.
+- Scenario `partner` (optional, Vietnamese): who talks to the learner ("Trưởng nhóm", "Đồng nghiệp"); shown on the
+  bubbles and the static pages (`scenarioPartner` in `src/practice/scenarioPlay.ts`). Default: client, or interviewer
+  for `interview`. `/scenarios/<id>?turn=N` starts at turn N (earlier turns shown with the model answer, not scored,
+  no result saved).
 - Scenario turns have 2-3 choices with exactly one `correct: true`; vary its position.
 - Vocab `tags` are lowercase English (e.g. `dev`, `db`, `deploy`, `pm`, `meeting`, `email`);
   the flashcard tag filter is built from them. Tech vocab ids start with `t-`, workplace
@@ -493,7 +497,8 @@ or audio.
   `APP_ACCESS_KEY`. Steps are in backend/README.md.
 - No secrets in the frontend. Anything `VITE_*` is public.
 - **Growth** (first run, stats, sharing):
-  - `Welcome` (shown on Home until `onboarded`): intro, then role → TOPIK level → daily minutes.
+  - `Welcome` (shown on Home until `onboarded`): intro, then role (`ROLES`: dev, brse, tester, office = works at a Korean
+    company outside IT projects, interview) → TOPIK level → daily minutes.
     The level sets the model speed (0.8/0.9/1x); minutes scale the daily plan (`buildDailyPlan` `scale`
     = minutes / 5); the role picks the "Gợi ý cho bạn" card on Home.
   - Vercel Web Analytics (`@vercel/analytics`, `AppAnalytics` + `src/analytics.ts`): page views and a few
@@ -512,8 +517,11 @@ or audio.
     `interview` scenario (question, hint, model answer + Vietnamese, link to `/scenarios/<id>`), grouped by
     `interviewGroup`; `/hoc/email-tieng-han-cong-viec` = every email (corrected email + the draft's mistakes, link to
     `/emails/<id>`); `/hoc/tin-nhan-slack-tieng-han` = every chat message grouped by `MESSAGE_TOPICS` (link to
-    `/messages?topic=`). The three share one shell (`guidePage`) and link to each other. They exist because the SPA's content is fetched after load and search engines barely see it.
-    `vercel.json` maps `/hoc/:slug` → `hoc/:slug.html`; the service worker does not precache `hoc/`, `robots.txt`,
+    `/messages?topic=`); `/hoc/hoi-thoai-tieng-han` = hub of every scenario by category, and one page per scenario at
+    `/hoc/hoi-thoai/<id>` (`buildScenarioPage`: each turn with anchor `#luot-N`, the choices with ✓/✗ and feedback, the
+    model answer, a link to `/scenarios/<id>?turn=N`; own title, description and canonical; all listed in the sitemap).
+    The short videos (repo kodevtalk-gen-video) link to these pages. They share one shell (`guidePage`) and link to each other. They exist because the SPA's content is fetched after load and search engines barely see it.
+    `vercel.json` maps `/hoc/:slug` → `hoc/:slug.html` and `/hoc/hoi-thoai/:id` → `hoc/hoi-thoai/:id.html`; the service worker does not precache `hoc/`, `robots.txt`,
     `sitemap.xml`. Add a guide page = an entry in `GUIDE_PAGES` + a builder + a `files` entry in `seoPlugin`.
   - Link previews: Open Graph tags in `index.html` with the absolute `%SITE_URL%/og.jpg` (1200×630).
   - Daily reminder (`ReminderCard` in Settings, link from the Home today card until one is added): no push (a static

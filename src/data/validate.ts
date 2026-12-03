@@ -91,6 +91,9 @@ export function validateScenario(v: unknown): string[] {
   if (!isObj(v)) return ['scenario: phải là object'];
   const path = `scenario(${String(v.id)})`;
   requireStrings(v, ['id', 'title', 'titleKo', 'description', 'category'], path, errors);
+  if (v.partner !== undefined && (typeof v.partner !== 'string' || v.partner.trim() === '')) {
+    errors.push(`${path}.partner: phải là chuỗi khác rỗng nếu có`);
+  }
   checkTags(v, path, errors);
   if (!Array.isArray(v.turns) || v.turns.length === 0) {
     errors.push(`${path}.turns: cần ít nhất 1 lượt`);

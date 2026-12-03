@@ -3494,6 +3494,7 @@
       "titleKo": "고객사 첫 출근 자기소개",
       "description": "Bạn được cử sang Seoul làm on-site. Sáng ngày đầu, 박 팀장님 giới thiệu bạn với cả team và mời bạn tự giới thiệu.",
       "category": "daily-life",
+      "partner": "Trưởng nhóm",
       "tags": [
         "자기소개",
         "첫 출근",
@@ -3577,6 +3578,7 @@
       "titleKo": "사내 시스템 사용법 문의",
       "description": "Bạn cần đăng ký tài khoản và xin quyền trên hệ thống quản lý deploy nội bộ của khách nhưng không biết cách. Bạn nhờ 이 대리님 ngồi bên cạnh.",
       "category": "daily-life",
+      "partner": "Đồng nghiệp",
       "tags": [
         "사내 시스템",
         "도움 요청",
@@ -6629,6 +6631,7 @@
       "titleKo": "부재중인 동료 전화 받기",
       "description": "Bạn đang ở văn phòng khách hàng tại Hàn. Điện thoại bàn của 김 책임님 (đang họp) reo, bạn nghe máy.",
       "category": "daily-life",
+      "partner": "Người gọi",
       "tags": [
         "전화",
         "메모",
@@ -11462,6 +11465,7 @@
       "titleKo": "첫 출근 인사",
       "description": "Ngày đầu tiên bạn vào dự án. Trưởng nhóm phía Hàn (김 팀장님) chào và hỏi chuyện bạn.",
       "category": "basic",
+      "partner": "Trưởng nhóm",
       "tags": [
         "첫 출근",
         "자기소개"
@@ -11611,6 +11615,7 @@
       "titleKo": "간단한 진행 상황 보고",
       "description": "Buổi sáng, trưởng nhóm hỏi bạn đang làm gì, bao giờ xong và có chỗ nào khó không.",
       "category": "basic",
+      "partner": "Trưởng nhóm",
       "tags": [
         "진행 상황",
         "보고"
@@ -11688,6 +11693,7 @@
       "titleKo": "점심 같이 먹기",
       "description": "Đến giờ trưa, đồng nghiệp người Hàn (이 대리님) rủ bạn đi ăn.",
       "category": "basic",
+      "partner": "Đồng nghiệp",
       "tags": [
         "점심",
         "식사"
@@ -11760,6 +11766,7 @@
       "titleKo": "아파서 쉬겠다고 말하기",
       "description": "Sáng nay bạn bị sốt. Bạn gọi cho trưởng nhóm để xin nghỉ.",
       "category": "basic",
+      "partner": "Trưởng nhóm",
       "tags": [
         "병가",
         "전화"
@@ -11832,6 +11839,7 @@
       "titleKo": "회의실 예약하기",
       "description": "Chiều nay bạn cần phòng họp để họp với khách. Bạn hỏi người phụ trách hành chính (총무팀 박 주임님).",
       "category": "basic",
+      "partner": "Phòng hành chính",
       "tags": [
         "회의실",
         "예약"
@@ -11904,6 +11912,7 @@
       "titleKo": "간단한 버그 보고",
       "description": "Bạn thấy lỗi ở trang đăng nhập. Trưởng nhóm phía Hàn gọi hỏi tình hình.",
       "category": "basic",
+      "partner": "Trưởng nhóm",
       "tags": [
         "버그",
         "보고"
@@ -11981,6 +11990,7 @@
       "titleKo": "퇴근 인사",
       "description": "Sáu giờ chiều, bạn xong việc và muốn về trước trưởng nhóm.",
       "category": "basic",
+      "partner": "Trưởng nhóm",
       "tags": [
         "퇴근",
         "인사"

@@ -5,6 +5,10 @@
   "outputDirectory": "dist",
   "rewrites": [
     {
+      "source": "/hoc/hoi-thoai/:id",
+      "destination": "/hoc/hoi-thoai/:id.html"
+    },
+    {
       "source": "/hoc/:slug",
       "destination": "/hoc/:slug.html"
     },

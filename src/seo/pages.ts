@@ -3,6 +3,7 @@
 // The app itself is a client-rendered SPA whose content is fetched after load,
 // so these pages are what search engines can actually read. Pure; no DOM.
 
+import { scenarioPartner } from '../practice/scenarioPlay';
 import type { EmailExercise, MessageExercise, Politeness, Scenario } from '../types';
 
 /** App routes listed in the sitemap (public, useful without any progress). */
@@ -29,7 +30,24 @@ export const GUIDE_PAGES = {
   interview: { path: '/hoc/phong-van-it-tieng-han', file: 'hoc/phong-van-it-tieng-han.html' },
   email: { path: '/hoc/email-tieng-han-cong-viec', file: 'hoc/email-tieng-han-cong-viec.html' },
   messages: { path: '/hoc/tin-nhan-slack-tieng-han', file: 'hoc/tin-nhan-slack-tieng-han.html' },
+  scenarios: { path: '/hoc/hoi-thoai-tieng-han', file: 'hoc/hoi-thoai-tieng-han.html' },
 } as const;
+
+/** One static page per scenario (/hoc/hoi-thoai/<id>), linked from the videos and the hub page. */
+export const SCENARIO_PAGE_DIR = '/hoc/hoi-thoai';
+
+export function scenarioPagePath(id: string): string {
+  return `${SCENARIO_PAGE_DIR}/${encodeURIComponent(id)}`;
+}
+
+export function scenarioPageFile(id: string): string {
+  return `${scenarioPagePath(id).slice(1)}.html`;
+}
+
+/** Anchor of a turn on a scenario page (#luot-2), so a link can jump to one turn. */
+export function turnAnchor(index: number): string {
+  return `luot-${index + 1}`;
+}
 
 export function buildRobots(site: string): string {
   return `User-agent: *\nAllow: /\n\nSitemap: ${site}/sitemap.xml\n`;
@@ -165,6 +183,87 @@ export function buildMessageGuide(site: string, messages: readonly MessageExerci
   return guidePage(site, GUIDE_PAGES.messages.path, '// 메신저', t, t.count(messages.length), toc, sections, '/messages');
 }
 
+/** Title, description, h1 and intro come from the scenario itself. */
+export interface ScenarioPageText extends Omit<GuideShell, 'title' | 'description' | 'h1' | 'intro'> {
+  client: string;
+  interviewer: string;
+  categories: Record<string, string>;
+  hint: string;
+  choices: string;
+  good: string;
+  bad: string;
+  answer: string;
+  turn: (i: number, n: number) => string;
+  pageTitle: (title: string) => string;
+  backToList: string;
+}
+
+/** Text for the meta description: the situation, cut at a word boundary to ~155 characters. */
+export function metaDescription(text: string, max = 155): string {
+  const clean = text.replace(/\s+/g, ' ').trim();
+  if (clean.length <= max) return clean;
+  const cut = clean.slice(0, max - 1);
+  return `${cut.slice(0, Math.max(cut.lastIndexOf(' '), max / 2))}…`;
+}
+
+/** A scenario's own page: every turn with the hint, the choices (right/wrong and why) and the model answer. */
+export function buildScenarioPage(site: string, s: Scenario, t: ScenarioPageText): string {
+  const partner = scenarioPartner(s, t);
+  const turns = s.turns
+    .map((turn, i) => {
+      const choices = turn.choices
+        .map(
+          (c) => `<li class="${c.correct ? 'ok' : 'no'}"><span class="mark">${c.correct ? '✓' : '✗'}</span> <span lang="ko">${esc(c.ko)}</span><br><span class="vi">${esc(c.correct ? t.good : t.bad)} ${esc(c.feedback)}</span></li>`,
+        )
+        .join('\n');
+      return `<section class="card" id="${turnAnchor(i)}">
+<h2>${esc(t.turn(i + 1, s.turns.length))}</h2>
+<p class="label">${esc(partner)}</p>
+<p class="ko" lang="ko">${esc(turn.client)}</p>
+<p class="hint"><span class="label">${esc(t.hint)}</span> ${esc(turn.hint)}</p>
+<p class="label">${esc(t.choices)}</p>
+<ul class="choices">${choices}</ul>
+<p class="label">${esc(t.answer)}</p>
+<p class="ko answer" lang="ko">${esc(turn.modelAnswer)}</p>
+<p class="vi">${esc(turn.modelAnswerVi)}</p>
+<a class="link" href="/scenarios/${encodeURIComponent(s.id)}${i === 0 ? '' : `?turn=${i + 1}`}">${esc(t.practice)} →</a>
+</section>`;
+    })
+    .join('\n');
+  const category = t.categories[s.category] ?? s.category;
+  const shell: GuideShell = {
+    ...t,
+    title: t.pageTitle(s.title),
+    description: metaDescription(`${s.description} ${s.turns[0].client}`),
+    h1: s.title,
+    intro: s.description,
+  };
+  const body = `<p class="ko-title" lang="ko">${esc(s.titleKo)}</p>\n${turns}\n<p><a class="link" href="${GUIDE_PAGES.scenarios.path}#${esc(s.category)}">← ${esc(t.backToList)}</a></p>`;
+  return guidePage(site, scenarioPagePath(s.id), `// ${category}`, shell, '', [], body, `/scenarios/${encodeURIComponent(s.id)}`);
+}
+
+export interface ScenarioIndexText extends GuideShell {
+  categories: Record<string, string>;
+  count: (n: number) => string;
+  turns: (n: number) => string;
+}
+
+/** Hub page: every scenario grouped by category (in the given order), each linking to its own page. */
+export function buildScenarioIndex(site: string, scenarios: readonly Scenario[], order: readonly string[], t: ScenarioIndexText): string {
+  const cats = [...new Set([...order, ...scenarios.map((s) => s.category)])].filter((c) => scenarios.some((s) => s.category === c));
+  const sections = cats
+    .map((cat) => {
+      const inCat = scenarios.filter((s) => s.category === cat);
+      const items = inCat
+        .map((s) => `<li><a href="${scenarioPagePath(s.id)}">${esc(s.title)}</a> <span class="muted" lang="ko">${esc(s.titleKo)}</span> <span class="muted mono">${esc(t.turns(s.turns.length))}</span></li>`)
+        .join('\n');
+      return section(cat, t.categories[cat] ?? cat, inCat.length, `<ul class="index">${items}</ul>`);
+    })
+    .join('\n');
+  const toc = cats.map((c) => ({ id: c, label: t.categories[c] ?? c }));
+  return guidePage(site, GUIDE_PAGES.scenarios.path, '// 상황 회화', t, t.count(scenarios.length), toc, sections, '/scenarios');
+}
+
 function section(id: string, title: string, n: number, body: string): string {
   return `<section id="${esc(id)}">\n<h2>${esc(title)} <span class="n">${n}</span></h2>\n${body}\n</section>`;
 }
@@ -225,7 +324,7 @@ function guidePage(
 <p class="kicker mono" lang="ko">${esc(kicker)}</p>
 <h1>${esc(t.h1)}</h1>
 <p class="lead">${esc(t.intro)}</p>
-<p class="muted mono">${esc(count)}</p>${nav}
+${count === '' ? '' : `<p class="muted mono">${esc(count)}</p>`}${nav}
 ${body}
 <aside class="cta"><h2>${esc(t.ctaTitle)}</h2><p>${esc(t.ctaText)}</p><a class="btn" href="${esc(appLink)}">${esc(t.practice)}</a></aside>
 <nav class="more">${related}</nav>
@@ -285,7 +384,7 @@ h1{font-size:28px;line-height:1.3;margin:4px 0 12px}
 .toc a{border:1px solid var(--line);border-radius:999px;padding:8px 14px;color:var(--text);text-decoration:none;background:var(--card);min-height:44px;display:inline-flex;align-items:center}
 h2{font-size:21px;margin:32px 0 12px}h2 .n{font:14px ui-monospace,Menlo,monospace;color:var(--muted)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 16px}
-.card h3{margin:0;font-size:18px}
+.card h3{margin:0;font-size:18px}.card h2{margin:0 0 8px;font-size:18px}
 .ko-title{margin:2px 0 8px;color:var(--muted)}
 .desc{margin:0 0 8px}
 ol{padding-left:20px;margin:0}li{margin:0 0 16px}
@@ -298,6 +397,9 @@ ol{padding-left:20px;margin:0}li{margin:0 0 16px}
 .pre{white-space:pre-line}
 .fixes{padding-left:20px;margin:4px 0 0}.fixes li{margin:0 0 8px}
 .wrong{text-decoration:line-through;color:var(--red)}.right{font-weight:600}
+.choices{list-style:none;padding:0;margin:4px 0 0}.choices li{margin:0 0 10px;padding-left:24px;position:relative}
+.choices .mark{position:absolute;left:0;font-weight:700}.choices .ok .mark{color:#1f8a4c}.choices .no .mark{color:var(--red)}
+.index{padding-left:20px}.index li{margin:0 0 10px}.index a{color:var(--primary);font-weight:600}
 .more{display:flex;flex-wrap:wrap;gap:16px}.more a{color:var(--primary)}
 .link{color:var(--primary);font-weight:600;text-decoration:none;display:inline-block;padding:10px 0}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:var(--primary);color:#fff;text-decoration:none;font-weight:600}

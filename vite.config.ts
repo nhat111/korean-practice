@@ -5,7 +5,8 @@ import { join, relative, resolve, sep } from 'node:path'
 import { execSync } from 'node:child_process'
 import { defineConfig, loadEnv, type Plugin } from 'vite'
 import { vi } from './src/i18n/vi.ts'
-import { buildEmailGuide, buildInterviewGuide, buildMessageGuide, buildRobots, buildSitemap, GUIDE_PAGES, SITEMAP_ROUTES } from './src/seo/pages.ts'
+import { buildEmailGuide, buildInterviewGuide, buildMessageGuide, buildRobots, buildScenarioIndex, buildScenarioPage, buildSitemap, GUIDE_PAGES, scenarioPageFile, scenarioPagePath, SITEMAP_ROUTES } from './src/seo/pages.ts'
+import { SCENARIO_CATEGORIES } from './src/data/scenarioFilter.ts'
 import { MESSAGE_TOPICS } from './src/practice/decks.ts'
 import type { EmailExercise, MessageExercise, Scenario } from './src/types.ts'
 import { buildReminderIcs, DEFAULT_SITE_URL, REMINDER_MINUTES, reminderIcsPath, REMINDER_TIMES } from './src/practice/reminder.ts'
@@ -122,14 +123,21 @@ function seoPlugin(site: string): Plugin {
   const messages = data<MessageExercise>('messages.json')
   const today = new Date().toISOString().slice(0, 10)
   const guides = Object.values(GUIDE_PAGES)
+  const html = 'text/html; charset=utf-8'
+  const roles = { client: vi.scenarios.client, interviewer: vi.scenarios.interviewer, categories: vi.scenarios.categories }
+  const scenarioPages = scenarios.map((s) => [scenarioPagePath(s.id), { type: html, body: buildScenarioPage(site, s, { ...vi.seo.scenarioPage, ...roles }) }] as const)
+  const sitemapPaths = [...SITEMAP_ROUTES, ...guides.map((g) => g.path), ...scenarioPages.map(([path]) => path)]
   const files = new Map<string, { type: string; body: string }>([
     ['/robots.txt', { type: 'text/plain; charset=utf-8', body: buildRobots(site) }],
-    ['/sitemap.xml', { type: 'application/xml; charset=utf-8', body: buildSitemap(site, [...SITEMAP_ROUTES, ...guides.map((g) => g.path)], today) }],
+    ['/sitemap.xml', { type: 'application/xml; charset=utf-8', body: buildSitemap(site, sitemapPaths, today) }],
+    [GUIDE_PAGES.scenarios.path, { type: html, body: buildScenarioIndex(site, scenarios, ['basic', 'daily-life', 'interview', ...SCENARIO_CATEGORIES], { ...vi.seo.scenarioIndex, categories: vi.scenarios.categories }) }],
+    ...scenarioPages,
     [GUIDE_PAGES.interview.path, { type: 'text/html; charset=utf-8', body: buildInterviewGuide(site, scenarios, vi.seo.interviewGuide) }],
     [GUIDE_PAGES.email.path, { type: 'text/html; charset=utf-8', body: buildEmailGuide(site, emails, vi.seo.emailGuide) }],
     [GUIDE_PAGES.messages.path, { type: 'text/html; charset=utf-8', body: buildMessageGuide(site, messages, MESSAGE_TOPICS, { ...vi.seo.messageGuide, topics: vi.messages.topics }) }],
   ])
-  const fileName = (path: string) => guides.find((g) => g.path === path)?.file ?? path.slice(1)
+  const scenarioFiles = new Map(scenarios.map((s) => [scenarioPagePath(s.id), scenarioPageFile(s.id)]))
+  const fileName = (path: string) => guides.find((g) => g.path === path)?.file ?? scenarioFiles.get(path) ?? path.slice(1)
   return {
     name: 'kp-seo',
     configureServer(server) {
