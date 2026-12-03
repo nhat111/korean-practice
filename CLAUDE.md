@@ -497,12 +497,14 @@ or audio.
   `APP_ACCESS_KEY`. Steps are in backend/README.md.
 - No secrets in the frontend. Anything `VITE_*` is public.
 - **Growth** (first run, stats, sharing):
-  - `Welcome` (shown on Home until `onboarded`): intro, then role (`ROLES`: dev, brse, tester, office = works at a Korean
+  - `Welcome` (shown on Home until `onboarded`): intro with a "try one question" card (`TryQuestion`: a short real
+    scenario turn picked by `tryTurns`, nothing saved, link into that scenario) and the YouTube link
+    (`src/practice/social.ts`, also on About and the static pages), then role (`ROLES`: dev, brse, tester, office = works at a Korean
     company outside IT projects, interview) → TOPIK level → daily minutes.
     The level sets the model speed (0.8/0.9/1x); minutes scale the daily plan (`buildDailyPlan` `scale`
     = minutes / 5); the role picks the "Gợi ý cho bạn" card on Home.
   - Vercel Web Analytics (`@vercel/analytics`, `AppAnalytics` + `src/analytics.ts`): page views and a few
-    named events (`onboarding`, `daily_done`, `install_hint`, `reminder`), no cookies, never recordings or learning
+    named events (`onboarding`, `daily_done`, `install_hint`, `reminder`, `try_question`), no cookies, never recordings or learning
     content. Every send checks `prefs.analytics` (toggle + note in Settings). Enable "Web Analytics" in
     the Vercel project to receive data.
   - `InstallHint` on Home: native prompt where `beforeinstallprompt` exists (captured in `src/install.ts`),

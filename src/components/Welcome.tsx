@@ -12,6 +12,8 @@ import {
   type Role,
 } from '../storage/prefs';
 import { Icon, type IconName } from './Icon';
+import { TryQuestion } from './TryQuestion';
+import { YOUTUBE_HANDLE, YOUTUBE_URL } from '../practice/social';
 
 const BENEFITS: { icon: IconName; key: 'speak' | 'listen' | 'interpret' }[] = [
   { icon: 'mic', key: 'speak' },
@@ -56,6 +58,7 @@ export function Welcome() {
         <button type="button" className="link-btn center" onClick={skip}>
           {vi.welcome.skip}
         </button>
+        <TryQuestion />
         <ul className="list welcome-benefits">
           {BENEFITS.map((b) => (
             <li key={b.key} className="card welcome-benefit">
@@ -70,6 +73,11 @@ export function Welcome() {
           ))}
         </ul>
         <p className="muted small center">{vi.welcome.free}</p>
+        <p className="small center">
+          <a href={YOUTUBE_URL} target="_blank" rel="noreferrer">
+            {vi.welcome.youtube} {YOUTUBE_HANDLE}
+          </a>
+        </p>
       </div>
     );
   }

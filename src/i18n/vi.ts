@@ -10,6 +10,9 @@ const guideLinks = {
   scenarios: 'Hội thoại tiếng Hàn công sở theo tình huống',
 };
 
+/** Line under the call to action on the static guide pages (the handle is appended). */
+const guideYoutube = 'Video 1 phút mỗi ngày: xem trên YouTube';
+
 const guideFooter =
   'KoDevTalk · dự án cá nhân, phi thương mại. Nội dung do người học tiếng Hàn biên soạn; hãy góp ý nếu bạn thấy câu nào chưa tự nhiên.';
 
@@ -106,6 +109,7 @@ export const vi = {
         'Trong KoDevTalk bạn nghe giọng người Hàn đọc câu hỏi, tự trả lời bằng giọng nói và được chấm điểm. Miễn phí, không cần tài khoản, dùng ngay trên điện thoại.',
       count: (n: number) => `${n} tình huống phỏng vấn · mỗi tình huống 2–3 câu hỏi`,
       footer: guideFooter,
+      youtube: guideYoutube,
       links: guideLinks,
     },
     emailGuide: {
@@ -129,6 +133,7 @@ export const vi = {
         'Trong KoDevTalk bạn nhận bản nháp có lỗi, tự sửa trực tiếp rồi so với bản chuẩn. Miễn phí, không cần tài khoản, dùng ngay trên điện thoại.',
       count: (n: number) => `${n} mẫu email · mỗi mẫu kèm các lỗi cần sửa`,
       footer: guideFooter,
+      youtube: guideYoutube,
       links: guideLinks,
     },
     messageGuide: {
@@ -147,6 +152,7 @@ export const vi = {
         'Trong KoDevTalk bạn đọc tình huống, tự gõ tin nhắn tiếng Hàn, app đánh dấu các cụm bạn đã dùng đúng và nhắc ôn lại câu khó. Miễn phí, không cần tài khoản.',
       count: (n: number) => `${n} tin nhắn mẫu`,
       footer: guideFooter,
+      youtube: guideYoutube,
       links: guideLinks,
     },
     scenarioIndex: {
@@ -164,6 +170,7 @@ export const vi = {
       count: (n: number) => `${n} tình huống`,
       turns: (n: number) => `${n} lượt`,
       footer: guideFooter,
+      youtube: guideYoutube,
       links: guideLinks,
     },
     scenarioPage: {
@@ -181,6 +188,7 @@ export const vi = {
       ctaText:
         'Trong KoDevTalk người Hàn đọc câu hỏi, bạn trả lời bằng giọng nói và được chấm điểm. Miễn phí, không cần tài khoản, dùng ngay trên điện thoại.',
       footer: guideFooter,
+      youtube: guideYoutube,
       links: guideLinks,
     },
   },
@@ -791,6 +799,10 @@ export const vi = {
       },
     },
     free: 'Miễn phí, không cần tài khoản. Bản ghi âm chỉ nằm trên máy bạn.',
+    tryTitle: 'Thử ngay 1 câu: bạn sẽ đáp thế nào?',
+    tryMore: 'Luyện cả hội thoại',
+    tryAnother: 'Câu khác',
+    youtube: 'Video 1 phút mỗi ngày trên YouTube',
     start: 'Bắt đầu',
     skip: 'Bỏ qua, vào app luôn',
     stepOf: (i: number, n: number) => `Bước ${i}/${n}`,
@@ -1165,7 +1177,7 @@ export const vi = {
     updated: 'Cập nhật: 16/10/2026',
     whatTitle: 'KoDevTalk là gì',
     what:
-      'App luyện tiếng Hàn công sở cho người Việt làm IT (developer, BrSE/comtor, tester, người đi phỏng vấn) ở trình độ TOPIK 2–4: báo cáo tiến độ, hỏi spec, báo bug, họp, email và tin nhắn với khách hàng Hàn Quốc.',
+      'App luyện tiếng Hàn công sở cho người Việt làm việc với người Hàn (developer, BrSE/comtor, tester, nhân viên công ty Hàn, người đi phỏng vấn), từ sơ cấp đến TOPIK 4: chào hỏi, báo cáo tiến độ, hỏi spec, báo bug, họp, email và tin nhắn.',
     project:
       'Đây là dự án cá nhân, phi thương mại: miễn phí, không quảng cáo, không cần tài khoản. App không thuộc và không đại diện cho công ty hay tổ chức nào.',
     whoTitle: 'Ai làm app',
@@ -1185,6 +1197,8 @@ export const vi = {
     contentTitle: 'Nội dung',
     content:
       'Câu tiếng Hàn được soạn theo tình huống công việc thật nhưng vẫn có thể có câu chưa tự nhiên. Thấy câu nào sai, hãy bấm "Báo câu sai" ngay dưới câu đó, rồi gửi danh sách trong Cài đặt cho người làm app.',
+    videoTitle: 'Video ngắn',
+    video: 'Mỗi ngày một tình huống 1 phút: người Hàn nói một câu, bạn đoán cách đáp đúng. Xem trên YouTube:',
     creditsTitle: 'Ghi công',
     credits: [
       'Giọng đọc: Microsoft Edge TTS (InJoon, SunHi)',

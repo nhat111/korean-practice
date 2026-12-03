@@ -4,6 +4,7 @@
 // so these pages are what search engines can actually read. Pure; no DOM.
 
 import { scenarioPartner } from '../practice/scenarioPlay';
+import { YOUTUBE_HANDLE, YOUTUBE_URL } from '../practice/social';
 import type { EmailExercise, MessageExercise, Politeness, Scenario } from '../types';
 
 /** App routes listed in the sitemap (public, useful without any progress). */
@@ -114,6 +115,8 @@ export interface GuideShell {
   ctaTitle: string;
   ctaText: string;
   footer: string;
+  /** Link to the YouTube channel under the call to action. */
+  youtube: string;
   /** Labels of the guide pages, for the links at the bottom of each one. */
   links: Record<GuideKey, string>;
 }
@@ -289,7 +292,7 @@ function guidePage(
     inLanguage: ['vi', 'ko'],
     educationalLevel: 'TOPIK 3-4',
     isAccessibleForFree: true,
-    provider: { '@type': 'Organization', name: 'KoDevTalk', url: site },
+    provider: { '@type': 'Organization', name: 'KoDevTalk', url: site, sameAs: [YOUTUBE_URL] },
   }).replace(/</g, '\\u003c');
   const related = (Object.keys(GUIDE_PAGES) as GuideKey[])
     .filter((k) => GUIDE_PAGES[k].path !== path)
@@ -326,7 +329,7 @@ function guidePage(
 <p class="lead">${esc(t.intro)}</p>
 ${count === '' ? '' : `<p class="muted mono">${esc(count)}</p>`}${nav}
 ${body}
-<aside class="cta"><h2>${esc(t.ctaTitle)}</h2><p>${esc(t.ctaText)}</p><a class="btn" href="${esc(appLink)}">${esc(t.practice)}</a></aside>
+<aside class="cta"><h2>${esc(t.ctaTitle)}</h2><p>${esc(t.ctaText)}</p><a class="btn" href="${esc(appLink)}">${esc(t.practice)}</a><p class="muted"><a href="${YOUTUBE_URL}" rel="noopener">${esc(t.youtube)} ${YOUTUBE_HANDLE}</a></p></aside>
 <nav class="more">${related}</nav>
 </main>
 <footer><p>${esc(t.footer)}</p></footer>

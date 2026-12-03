@@ -24,7 +24,8 @@ import {
   saveSpeakingAttempt,
   type SelfRating,
 } from '../storage/progress';
-import type { Scenario, ScenarioChoice } from '../types';
+import type { Scenario } from '../types';
+import { Bubble, ChoiceFeedback } from '../components/ScenarioChat';
 
 export function ScenarioPlayerPage() {
   const { id } = useParams();
@@ -465,61 +466,6 @@ function Countdown({ seconds, onTimeout }: { seconds: number; onTimeout: () => v
     <div className={left <= 3 ? 'countdown countdown--low' : 'countdown'} role="timer" aria-live="off">
       <div className="countdown-bar" style={{ width: `${(100 * left) / seconds}%` }} />
       <span>{vi.scenarioSpeak.timeLeft(left)}</span>
-    </div>
-  );
-}
-
-function ChoiceFeedback({
-  choices,
-  selected,
-}: {
-  choices: ScenarioChoice[];
-  selected: number;
-}) {
-  const picked = choices[selected];
-  return (
-    <div className="stack-sm">
-      <div className={picked.correct ? 'feedback feedback--ok' : 'feedback feedback--bad'}>
-        <strong>{picked.correct ? `✓ ${vi.scenarios.correct}` : `✗ ${vi.scenarios.incorrect}`}</strong>
-        <p lang="ko" className="ko">
-          {picked.ko}
-        </p>
-        <p>{picked.feedback}</p>
-      </div>
-      {!picked.correct &&
-        choices
-          .filter((c) => c.correct)
-          .map((c, i) => (
-            <div key={i} className="feedback feedback--ok">
-              <KoreanLine text={c.ko} />
-              <p>{c.feedback}</p>
-            </div>
-          ))}
-    </div>
-  );
-}
-
-function Bubble({
-  who,
-  partner,
-  text,
-  correct,
-  plain,
-}: {
-  who: 'client' | 'you';
-  /** Label for the other side (client or interviewer). */
-  partner?: string;
-  text: string;
-  correct?: boolean;
-  /** Render as plain text (no Korean speak button). */
-  plain?: boolean;
-}) {
-  const cls = ['bubble', `bubble--${who}`];
-  if (correct === false) cls.push('bubble--wrong');
-  return (
-    <div className={cls.join(' ')}>
-      <span className="bubble-who">{who === 'client' ? (partner ?? vi.scenarios.client) : vi.scenarios.you}</span>
-      {plain ? <p className="muted">{text}</p> : <KoreanLine text={text} />}
     </div>
   );
 }

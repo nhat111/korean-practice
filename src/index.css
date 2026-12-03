@@ -2575,7 +2575,8 @@ ins {
   flex: none;
   margin: 0;
 }
-.welcome-benefit h2 {
+.welcome-benefit h2,
+.try-question h2 {
   font-size: 1.05rem;
 }
 .welcome-options {
