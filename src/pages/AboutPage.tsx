@@ -1,4 +1,5 @@
 import { vi } from '../i18n/vi';
+import { YOUTUBE_HANDLE, YOUTUBE_URL } from '../practice/social';
 
 /** Optional public contact address (Vercel env var); unset = point to the in-app report button. */
 const CONTACT_EMAIL = typeof import.meta.env.VITE_CONTACT_EMAIL === 'string' ? import.meta.env.VITE_CONTACT_EMAIL.trim() : '';
@@ -53,6 +54,14 @@ export function AboutPage() {
             {vi.growth.feedback}
           </a>
         )}
+      </section>
+
+      <section className="card stack-sm">
+        <h2>{a.videoTitle}</h2>
+        <p>{a.video}</p>
+        <a href={YOUTUBE_URL} target="_blank" rel="noreferrer" className="btn btn--ghost">
+          YouTube {YOUTUBE_HANDLE}
+        </a>
       </section>
 
       <section className="card stack-sm">

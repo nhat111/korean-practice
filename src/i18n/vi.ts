@@ -7,7 +7,11 @@ const guideLinks = {
   interview: 'Câu hỏi phỏng vấn IT tiếng Hàn',
   email: 'Mẫu email tiếng Hàn công việc',
   messages: 'Mẫu tin nhắn Slack / KakaoWork tiếng Hàn',
+  scenarios: 'Hội thoại tiếng Hàn công sở theo tình huống',
 };
+
+/** Line under the call to action on the static guide pages (the handle is appended). */
+const guideYoutube = 'Video 1 phút mỗi ngày: xem trên YouTube';
 
 const guideFooter =
   'KoDevTalk · dự án cá nhân, phi thương mại. Nội dung do người học tiếng Hàn biên soạn; hãy góp ý nếu bạn thấy câu nào chưa tự nhiên.';
@@ -45,7 +49,7 @@ export const vi = {
   } as Record<string, string>,
   // Page titles (document.title, set by Layout) and the static guide pages built by src/seo/pages.ts.
   seo: {
-    defaultTitle: 'KoDevTalk · Luyện tiếng Hàn cho dev',
+    defaultTitle: 'KoDevTalk · Tiếng Hàn công sở cho người Việt',
     titleSuffix: ' · KoDevTalk',
     titles: {
       '/daily': 'Bài luyện hôm nay',
@@ -105,6 +109,7 @@ export const vi = {
         'Trong KoDevTalk bạn nghe giọng người Hàn đọc câu hỏi, tự trả lời bằng giọng nói và được chấm điểm. Miễn phí, không cần tài khoản, dùng ngay trên điện thoại.',
       count: (n: number) => `${n} tình huống phỏng vấn · mỗi tình huống 2–3 câu hỏi`,
       footer: guideFooter,
+      youtube: guideYoutube,
       links: guideLinks,
     },
     emailGuide: {
@@ -128,6 +133,7 @@ export const vi = {
         'Trong KoDevTalk bạn nhận bản nháp có lỗi, tự sửa trực tiếp rồi so với bản chuẩn. Miễn phí, không cần tài khoản, dùng ngay trên điện thoại.',
       count: (n: number) => `${n} mẫu email · mỗi mẫu kèm các lỗi cần sửa`,
       footer: guideFooter,
+      youtube: guideYoutube,
       links: guideLinks,
     },
     messageGuide: {
@@ -146,6 +152,43 @@ export const vi = {
         'Trong KoDevTalk bạn đọc tình huống, tự gõ tin nhắn tiếng Hàn, app đánh dấu các cụm bạn đã dùng đúng và nhắc ôn lại câu khó. Miễn phí, không cần tài khoản.',
       count: (n: number) => `${n} tin nhắn mẫu`,
       footer: guideFooter,
+      youtube: guideYoutube,
+      links: guideLinks,
+    },
+    scenarioIndex: {
+      title: 'Hội thoại tiếng Hàn công sở theo tình huống: họp, báo cáo, phỏng vấn | KoDevTalk',
+      description:
+        'Hơn 150 tình huống tiếng Hàn nơi làm việc cho người Việt: chào hỏi ngày đầu, báo cáo tiến độ, họp, báo lỗi, xin nghỉ, phỏng vấn. Mỗi câu có đáp án đúng/sai, giải thích và câu trả lời mẫu.',
+      h1: 'Hội thoại tiếng Hàn công sở theo tình huống',
+      intro:
+        'Người Hàn nói một câu, bạn chọn cách đáp. Mỗi tình huống có 2–3 lượt, kèm giải thích vì sao một câu nghe lịch sự còn câu kia làm người nghe phật ý, và câu trả lời mẫu có bản dịch. Từ sơ cấp (TOPIK 1–2) đến TOPIK 4.',
+      practice: 'Luyện tất cả trong app',
+      openApp: 'Mở app',
+      ctaTitle: 'Nghe và nói, không chỉ đọc',
+      ctaText:
+        'Trong KoDevTalk bạn nghe giọng người Hàn, trả lời bằng giọng nói và được chấm điểm, câu sai được nhắc ôn lại. Miễn phí, không cần tài khoản.',
+      count: (n: number) => `${n} tình huống`,
+      turns: (n: number) => `${n} lượt`,
+      footer: guideFooter,
+      youtube: guideYoutube,
+      links: guideLinks,
+    },
+    scenarioPage: {
+      pageTitle: (title: string) => `${title}: nói gì bằng tiếng Hàn? | KoDevTalk`,
+      hint: 'Ý người nói:',
+      choices: 'Các cách đáp',
+      good: 'Nên nói.',
+      bad: 'Không nên.',
+      answer: 'Câu trả lời mẫu',
+      turn: (i: number, n: number) => `Lượt ${i}/${n}`,
+      practice: 'Luyện nói lượt này',
+      backToList: 'Tất cả tình huống',
+      openApp: 'Mở app',
+      ctaTitle: 'Thử trả lời bằng giọng nói',
+      ctaText:
+        'Trong KoDevTalk người Hàn đọc câu hỏi, bạn trả lời bằng giọng nói và được chấm điểm. Miễn phí, không cần tài khoản, dùng ngay trên điện thoại.',
+      footer: guideFooter,
+      youtube: guideYoutube,
       links: guideLinks,
     },
   },
@@ -171,7 +214,7 @@ export const vi = {
     empty: 'Chưa có nội dung.',
   },
   home: {
-        intro: 'Luyện giao tiếp tiếng Hàn với khách hàng trong môi trường IT outsourcing.',
+        intro: 'Luyện tiếng Hàn công sở để làm việc với người Hàn: họp, báo cáo, chat, phỏng vấn.',
     // Workplace greetings by time of day (greetingSlot in practice/today.ts).
     greetings: {
       morning: { ko: '좋은 아침입니다', vi: 'Chào buổi sáng' },
@@ -333,6 +376,8 @@ export const vi = {
     turnOf: (i: number, n: number) => `Lượt ${i}/${n}`,
     client: 'Khách hàng',
     interviewer: 'Người phỏng vấn',
+    startedAt: (turn: number) => `Bắt đầu từ lượt ${turn}.`,
+    fromStart: 'Làm từ đầu',
     you: 'Bạn',
     showHint: 'Xem gợi ý',
     hideHint: 'Ẩn gợi ý',
@@ -737,8 +782,8 @@ export const vi = {
     restart: 'Làm lại từ đầu',
   },
   welcome: {
-    title: 'Nói tiếng Hàn tự tin với khách hàng',
-    subtitle: 'Luyện nói, nghe và phiên dịch tiếng Hàn cho dev, BrSE và tester người Việt làm dự án với Hàn Quốc.',
+    title: 'Tiếng Hàn công sở cho người Việt',
+    subtitle: 'Luyện nói, nghe và phiên dịch tiếng Hàn để làm việc với người Hàn: dev, BrSE, tester, nhân viên công ty Hàn và người sắp phỏng vấn.',
     benefits: {
       speak: {
         title: 'Nói theo câu báo cáo thật',
@@ -754,6 +799,10 @@ export const vi = {
       },
     },
     free: 'Miễn phí, không cần tài khoản. Bản ghi âm chỉ nằm trên máy bạn.',
+    tryTitle: 'Thử ngay 1 câu: bạn sẽ đáp thế nào?',
+    tryMore: 'Luyện cả hội thoại',
+    tryAnother: 'Câu khác',
+    youtube: 'Video 1 phút mỗi ngày trên YouTube',
     start: 'Bắt đầu',
     skip: 'Bỏ qua, vào app luôn',
     stepOf: (i: number, n: number) => `Bước ${i}/${n}`,
@@ -762,6 +811,7 @@ export const vi = {
       dev: { title: 'Developer', desc: 'Báo tiến độ, giải thích kỹ thuật, review code' },
       brse: { title: 'BrSE / Comtor', desc: 'Phiên dịch, xác nhận spec, họp với khách' },
       tester: { title: 'Tester / QA', desc: 'Báo bug, kết quả test, UAT' },
+      office: { title: 'Làm ở công ty Hàn', desc: 'Văn phòng, nhà máy: chào hỏi, báo cáo, xin nghỉ, nghe điện thoại' },
       interview: { title: 'Sắp phỏng vấn', desc: 'Luyện trả lời phỏng vấn bằng tiếng Hàn' },
     },
     levelQuestion: 'Trình độ tiếng Hàn của bạn?',
@@ -790,6 +840,7 @@ export const vi = {
       dev: 'Shadowing câu kỹ thuật: transaction, index, review code…',
       brse: 'Phiên dịch nói Việt ↔ Hàn cho các tình huống họp, lịch, phạm vi',
       tester: 'Hội thoại QA / Test: báo bug, retest, kết quả test, môi trường test',
+      office: 'Hội thoại đời sống công sở: chào sếp, xin nghỉ, ăn trưa, nghe điện thoại',
       interview: 'Hội thoại phỏng vấn: Dev (Java, Spring), BrSE và Tester',
     },
     installTitle: 'Cài KoDevTalk lên màn hình chính',
@@ -1126,7 +1177,7 @@ export const vi = {
     updated: 'Cập nhật: 16/10/2026',
     whatTitle: 'KoDevTalk là gì',
     what:
-      'App luyện tiếng Hàn công sở cho người Việt làm IT (developer, BrSE/comtor, tester, người đi phỏng vấn) ở trình độ TOPIK 2–4: báo cáo tiến độ, hỏi spec, báo bug, họp, email và tin nhắn với khách hàng Hàn Quốc.',
+      'App luyện tiếng Hàn công sở cho người Việt làm việc với người Hàn (developer, BrSE/comtor, tester, nhân viên công ty Hàn, người đi phỏng vấn), từ sơ cấp đến TOPIK 4: chào hỏi, báo cáo tiến độ, hỏi spec, báo bug, họp, email và tin nhắn.',
     project:
       'Đây là dự án cá nhân, phi thương mại: miễn phí, không quảng cáo, không cần tài khoản. App không thuộc và không đại diện cho công ty hay tổ chức nào.',
     whoTitle: 'Ai làm app',
@@ -1146,6 +1197,8 @@ export const vi = {
     contentTitle: 'Nội dung',
     content:
       'Câu tiếng Hàn được soạn theo tình huống công việc thật nhưng vẫn có thể có câu chưa tự nhiên. Thấy câu nào sai, hãy bấm "Báo câu sai" ngay dưới câu đó, rồi gửi danh sách trong Cài đặt cho người làm app.',
+    videoTitle: 'Video ngắn',
+    video: 'Mỗi ngày một tình huống 1 phút: người Hàn nói một câu, bạn đoán cách đáp đúng. Xem trên YouTube:',
     creditsTitle: 'Ghi công',
     credits: [
       'Giọng đọc: Microsoft Edge TTS (InJoon, SunHi)',

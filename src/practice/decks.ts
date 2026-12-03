@@ -23,6 +23,7 @@ export const ROLE_FOCUS: Record<string, DailyFocus> = {
   dev: { shadowingTopic: 'tech' },
   brse: { shadowingTopic: 'meeting' },
   tester: { shadowingTopic: 'qa', scenarioCategory: 'qa' },
+  office: { shadowingTopic: 'culture', scenarioCategory: 'daily-life' },
   interview: { shadowingTopic: 'interview', scenarioCategory: 'interview' },
 };
 

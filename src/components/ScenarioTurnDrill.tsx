@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import { vi } from '../i18n/vi';
 import { srsKey } from '../practice/decks';
+import { scenarioPartner } from '../practice/scenarioPlay';
 import { speakKorean, stopSpeaking } from '../speech';
 import type { SelfRating } from '../storage/progress';
 import type { Scenario } from '../types';
@@ -23,7 +24,7 @@ export function ScenarioTurnDrill({
   const [revealed, setRevealed] = useState(false);
   const [showHint, setShowHint] = useState(false);
   const key = srsKey.scenario(scenario.id, turn);
-  const partner = scenario.category === 'interview' ? vi.scenarios.interviewer : vi.scenarios.client;
+  const partner = scenarioPartner(scenario, vi.scenarios);
 
   useEffect(() => {
     void speakKorean(t.client);

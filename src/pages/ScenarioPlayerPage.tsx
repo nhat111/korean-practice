@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, useParams } from 'react-router';
+import { Link, useParams, useSearchParams } from 'react-router';
 import { ComparisonView } from '../components/ComparisonView';
 import { ContentGate } from '../components/ContentGate';
 import { Icon } from '../components/Icon';
@@ -10,6 +10,7 @@ import { VoiceAnswer } from '../components/VoiceAnswer';
 import { useContent } from '../data/content';
 import { vi } from '../i18n/vi';
 import { gradeFor, srsKey } from '../practice/decks';
+import { scenarioPartner, startTurnFrom } from '../practice/scenarioPlay';
 import { isSpeechSupported, speakKorean, stopSpeaking } from '../speech';
 import { PASS_SCORE, type Comparison } from '../speaking/compare';
 import { isRecognitionSupported } from '../speaking/recognition';
@@ -23,10 +24,12 @@ import {
   saveSpeakingAttempt,
   type SelfRating,
 } from '../storage/progress';
-import type { Scenario, ScenarioChoice } from '../types';
+import type { Scenario } from '../types';
+import { Bubble, ChoiceFeedback } from '../components/ScenarioChat';
 
 export function ScenarioPlayerPage() {
   const { id } = useParams();
+  const [params] = useSearchParams();
   const state = useContent('scenarios');
 
   return (
@@ -38,7 +41,13 @@ export function ScenarioPlayerPage() {
         {(items) => {
           const scenario = items.find((s) => s.id === id);
           if (!scenario) return <p className="muted">{vi.common.notFound}</p>;
-          return <ScenarioPlayer key={scenario.id} scenario={scenario} />;
+          return (
+            <ScenarioPlayer
+              key={scenario.id}
+              scenario={scenario}
+              initialTurn={startTurnFrom(params.get('turn'), scenario.turns.length)}
+            />
+          );
         }}
       </ContentGate>
     </div>
@@ -78,7 +87,9 @@ function ratingFromScore(score: number): SelfRating | null {
   return score >= PASS_SCORE ? 'good' : null;
 }
 
-function ScenarioPlayer({ scenario }: { scenario: Scenario }) {
+function ScenarioPlayer({ scenario, initialTurn }: { scenario: Scenario; initialTurn: number }) {
+  // Turns before `start` are shown with their model answer and not scored (?turn= deep link).
+  const [start, setStart] = useState(initialTurn);
   const [records, setRecords] = useState<TurnRecord[]>([]);
   const [mode, setMode] = useState<Mode>('choice');
   const [showHint, setShowHint] = useState(false);
@@ -96,8 +107,8 @@ function ScenarioPlayer({ scenario }: { scenario: Scenario }) {
   const modes: Mode[] = canAnswerByVoice ? ['choice', 'free', 'voice'] : ['choice', 'free'];
 
   const total = scenario.turns.length;
-  const partner = scenario.category === 'interview' ? vi.scenarios.interviewer : vi.scenarios.client;
-  const turnIndex = records.length;
+  const partner = scenarioPartner(scenario, vi.scenarios);
+  const turnIndex = start + records.length;
   const finished = turnIndex >= total;
   const turn = finished ? null : scenario.turns[turnIndex];
   const timed = mode === 'voice' && answerTimer > 0;
@@ -156,12 +167,14 @@ function ScenarioPlayer({ scenario }: { scenario: Scenario }) {
     setPending(null);
     setFreeText('');
     setShowHint(false);
-    if (next.length === total) {
+    // A partial run (started from a later turn) is not saved as the scenario's result.
+    if (start === 0 && next.length === total) {
       saveScenarioResult(scenario.id, next.filter((r) => r.correct).length, total);
     }
   }
 
   function restart() {
+    setStart(0);
     setTimerTurn(null);
     setAnsweringTurn(null);
     setRecords([]);
@@ -202,10 +215,24 @@ function ScenarioPlayer({ scenario }: { scenario: Scenario }) {
       </header>
 
       {/* Conversation so far */}
+      {start > 0 && !finished && (
+        <p className="muted small">
+          {vi.scenarios.startedAt(start + 1)}{' '}
+          <button type="button" className="link-btn" onClick={restart}>
+            {vi.scenarios.fromStart}
+          </button>
+        </p>
+      )}
       <div className="chat">
+        {scenario.turns.slice(0, start).map((t, i) => (
+          <div key={`skip-${i}`} className="chat-pair">
+            <Bubble who="client" text={t.client} partner={partner} />
+            <Bubble who="you" text={t.modelAnswer} />
+          </div>
+        ))}
         {records.map((r, i) => (
           <div key={i} className="chat-pair">
-            <Bubble who="client" text={scenario.turns[i].client} partner={partner} />
+            <Bubble who="client" text={scenario.turns[start + i].client} partner={partner} />
             <Bubble who="you" text={r.answer} correct={r.correct} plain={r.recorded} />
           </div>
         ))}
@@ -379,7 +406,7 @@ function ScenarioPlayer({ scenario }: { scenario: Scenario }) {
       {finished && (
         <section className="card center stack-sm">
           <h2>{vi.scenarios.resultTitle}</h2>
-          <p className="score">{vi.scenarios.result(score, total)}</p>
+          <p className="score">{vi.scenarios.result(score, total - start)}</p>
           <div className="row row--center">
             <button type="button" className="btn" onClick={restart}>
               {vi.scenarios.again}
@@ -439,61 +466,6 @@ function Countdown({ seconds, onTimeout }: { seconds: number; onTimeout: () => v
     <div className={left <= 3 ? 'countdown countdown--low' : 'countdown'} role="timer" aria-live="off">
       <div className="countdown-bar" style={{ width: `${(100 * left) / seconds}%` }} />
       <span>{vi.scenarioSpeak.timeLeft(left)}</span>
-    </div>
-  );
-}
-
-function ChoiceFeedback({
-  choices,
-  selected,
-}: {
-  choices: ScenarioChoice[];
-  selected: number;
-}) {
-  const picked = choices[selected];
-  return (
-    <div className="stack-sm">
-      <div className={picked.correct ? 'feedback feedback--ok' : 'feedback feedback--bad'}>
-        <strong>{picked.correct ? `✓ ${vi.scenarios.correct}` : `✗ ${vi.scenarios.incorrect}`}</strong>
-        <p lang="ko" className="ko">
-          {picked.ko}
-        </p>
-        <p>{picked.feedback}</p>
-      </div>
-      {!picked.correct &&
-        choices
-          .filter((c) => c.correct)
-          .map((c, i) => (
-            <div key={i} className="feedback feedback--ok">
-              <KoreanLine text={c.ko} />
-              <p>{c.feedback}</p>
-            </div>
-          ))}
-    </div>
-  );
-}
-
-function Bubble({
-  who,
-  partner,
-  text,
-  correct,
-  plain,
-}: {
-  who: 'client' | 'you';
-  /** Label for the other side (client or interviewer). */
-  partner?: string;
-  text: string;
-  correct?: boolean;
-  /** Render as plain text (no Korean speak button). */
-  plain?: boolean;
-}) {
-  const cls = ['bubble', `bubble--${who}`];
-  if (correct === false) cls.push('bubble--wrong');
-  return (
-    <div className={cls.join(' ')}>
-      <span className="bubble-who">{who === 'client' ? (partner ?? vi.scenarios.client) : vi.scenarios.you}</span>
-      {plain ? <p className="muted">{text}</p> : <KoreanLine text={text} />}
     </div>
   );
 }

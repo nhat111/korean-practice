@@ -46,7 +46,7 @@ export interface Prefs {
 export const LISTEN_RATES = [0.75, 0.85, 1, 1.15] as const;
 export type ListenRate = (typeof LISTEN_RATES)[number];
 
-export const ROLES = ['dev', 'brse', 'tester', 'interview'] as const;
+export const ROLES = ['dev', 'brse', 'tester', 'office', 'interview'] as const;
 export type Role = (typeof ROLES)[number];
 export const LEVELS = [2, 3, 4] as const;
 export type Level = (typeof LEVELS)[number];

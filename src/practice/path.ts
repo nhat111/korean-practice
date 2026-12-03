@@ -67,6 +67,7 @@ export const ROLE_FIRST: Record<string, string[]> = {
   dev: ['tech'],
   brse: ['meeting-ip'],
   tester: ['qa', 'qa-talk'],
+  office: ['call-msg', 'report-msg'],
   interview: ['interview-sh', 'interview'],
 };
 

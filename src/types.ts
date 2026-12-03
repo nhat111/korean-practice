@@ -45,6 +45,8 @@ export interface Scenario {
   description: string;
   /** Free-form category, e.g. "progress-report", "clarify-spec". */
   category: string;
+  /** Who talks to the learner, in Vietnamese (e.g. "Trưởng nhóm", "Đồng nghiệp"). Default: client, or interviewer for `interview`. */
+  partner?: string;
   tags: string[];
   turns: ScenarioTurn[];
 }

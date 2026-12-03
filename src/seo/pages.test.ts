@@ -3,7 +3,23 @@ import { describe, expect, it } from 'vitest';
 import { vi } from '../i18n/vi';
 import { MESSAGE_TOPICS } from '../practice/decks';
 import type { EmailExercise, MessageExercise, Scenario } from '../types';
-import { buildEmailGuide, buildInterviewGuide, buildMessageGuide, buildRobots, buildSitemap, esc, GUIDE_PAGES, interviewGroup, shortTitle, SITEMAP_ROUTES } from './pages';
+import {
+  buildEmailGuide,
+  buildInterviewGuide,
+  buildMessageGuide,
+  buildRobots,
+  buildScenarioIndex,
+  buildScenarioPage,
+  buildSitemap,
+  esc,
+  GUIDE_PAGES,
+  interviewGroup,
+  metaDescription,
+  scenarioPageFile,
+  scenarioPagePath,
+  shortTitle,
+  SITEMAP_ROUTES,
+} from './pages';
 import { canonicalUrl, pageTitle } from './title';
 
 const SITE = 'https://kodevtalk.nhatlab.com';
@@ -78,6 +94,62 @@ describe('email and message guides', () => {
       const self = html.match(/rel="canonical" href="[^"]+(\/hoc\/[^"]+)"/)?.[1];
       for (const g of Object.values(GUIDE_PAGES)) if (g.path !== self) expect(html).toContain(`<a href="${g.path}">`);
     }
+  });
+});
+
+describe('scenario pages', () => {
+  const roles = { client: vi.scenarios.client, interviewer: vi.scenarios.interviewer, categories: vi.scenarios.categories };
+  const page = (s: Scenario) => buildScenarioPage(SITE, s, { ...vi.seo.scenarioPage, ...roles });
+
+  it('gives each scenario its own title, canonical and description', () => {
+    const titles = new Set<string>();
+    for (const s of scenarios) {
+      const html = page(s);
+      const title = html.match(/<title>([^<]+)<\/title>/)?.[1] ?? '';
+      titles.add(title);
+      expect(html).toContain(`<link rel="canonical" href="${SITE}/hoc/hoi-thoai/${s.id}">`);
+      const desc = html.match(/<meta name="description" content="([^"]*)">/)?.[1] ?? '';
+      expect(desc.length, s.id).toBeGreaterThan(30);
+      expect(desc.length, s.id).toBeLessThanOrEqual(170);
+    }
+    expect(titles.size).toBe(scenarios.length);
+  });
+
+  it('shows every turn with its anchor, choices and a link into that turn', () => {
+    const s = scenarios.find((x) => x.turns.length >= 2)!;
+    const html = page(s);
+    s.turns.forEach((t, i) => {
+      expect(html).toContain(`id="luot-${i + 1}"`);
+      expect(html).toContain(esc(t.modelAnswer));
+      for (const c of t.choices) expect(html).toContain(esc(c.ko));
+    });
+    expect(html).toContain(`href="/scenarios/${s.id}?turn=2"`);
+  });
+
+  it('labels the speaker by role', () => {
+    const lunch = scenarios.find((s) => s.id === 'basic-lunch')!;
+    expect(lunch.partner).toBe('Đồng nghiệp');
+    expect(page(lunch)).toContain('<p class="label">Đồng nghiệp</p>');
+  });
+
+  it('maps ids to safe paths and files', () => {
+    expect(scenarioPagePath('basic-lunch')).toBe('/hoc/hoi-thoai/basic-lunch');
+    expect(scenarioPageFile('basic-lunch')).toBe('hoc/hoi-thoai/basic-lunch.html');
+    for (const s of scenarios) expect(s.id).toMatch(/^[a-z0-9-]+$/);
+  });
+
+  it('lists every scenario once on the hub page, in the given order', () => {
+    const html = buildScenarioIndex(SITE, scenarios, ['basic', 'interview'], { ...vi.seo.scenarioIndex, categories: vi.scenarios.categories });
+    for (const s of scenarios) expect(html.split(`href="/hoc/hoi-thoai/${s.id}"`)).toHaveLength(2);
+    expect(html.indexOf('<section id="basic">')).toBeLessThan(html.indexOf('<section id="interview">'));
+    expect(html.indexOf('<section id="interview">')).toBeLessThan(html.indexOf('<section id="pm">'));
+  });
+
+  it('cuts long descriptions at a word', () => {
+    expect(metaDescription('a b c', 10)).toBe('a b c');
+    const long = metaDescription('một hai ba bốn năm sáu bảy tám chín mười', 20);
+    expect(long.length).toBeLessThanOrEqual(20);
+    expect(long.endsWith('…')).toBe(true);
   });
 });
 

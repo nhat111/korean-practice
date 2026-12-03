@@ -59,6 +59,7 @@ const SUGGESTIONS: Record<Role, { to: string; icon: IconName }> = {
   dev: { to: '/shadowing?topic=tech', icon: 'waves' },
   brse: { to: '/interpret', icon: 'languages' },
   tester: { to: '/scenarios?cat=qa', icon: 'chat' },
+  office: { to: '/scenarios?cat=daily-life', icon: 'chat' },
   interview: { to: '/scenarios?cat=interview', icon: 'chat' },
 };
 
