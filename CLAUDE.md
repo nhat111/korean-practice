@@ -66,7 +66,7 @@ Korean either.
   headers. Keep it that way, or the browser reports auth errors as network errors.
 - The progress snapshot is opaque JSON (the frontend's `kp:progress:v1` object). The backend
   must not reshape it.
-- Commands: `cd backend && ./mvnw test`, `./mvnw spring-boot:run`. CI (`.github/workflows/backend.yml`) runs `./mvnw -B verify` on every PR and push to `master` that touches `backend/`. Tests need no API key:
+- Commands: `cd backend && ./mvnw test`, `./mvnw spring-boot:run`. CI (`.github/workflows/backend.yml`) runs `./mvnw -B verify` on every PR (required check on `master`, so it has no path filter) and on pushes to `master` that touch `backend/`. Tests need no API key:
   `ClaudeProviderTest` runs the real SDK against a local fake HTTP server.
 
 ## Frontend ↔ backend rules
