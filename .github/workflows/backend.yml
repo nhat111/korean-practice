@@ -1,14 +1,11 @@
-# Runs the backend tests (./mvnw verify) on every pull request and push to master
-# that touches backend/. Tests need no API key or Docker (see CLAUDE.md "Backend").
-# To block merging on red CI: Settings → Branches → branch protection on master →
-# "Require status checks to pass" → pick "Backend tests".
+# Runs the backend tests (./mvnw verify) on every pull request (no path filter: "Backend
+# tests" is a required check on master, and a required check that never runs leaves
+# frontend and auto/tts PRs stuck on "Expected — Waiting") and on pushes to master that
+# touch backend/. Tests need no API key or Docker (see CLAUDE.md "Backend").
 name: Backend tests
 
 on:
   pull_request:
-    paths:
-      - 'backend/**'
-      - '.github/workflows/backend.yml'
   push:
     branches: [master]
     paths:
