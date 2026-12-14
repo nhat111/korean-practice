@@ -36,4 +36,9 @@ jobs:
           java-version: '21'
           cache: maven
           cache-dependency-path: backend/pom.xml
+      # Fetch the Maven distribution from repo1.maven.org (the same Maven Central): the default
+      # repo.maven.apache.org host has failed from GitHub runners ("wget: Failed to fetch").
       - run: ./mvnw -B verify
+        env:
+          MVNW_REPOURL: https://repo1.maven.org/maven2
+          MVNW_VERBOSE: true

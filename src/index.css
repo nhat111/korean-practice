@@ -3027,6 +3027,36 @@ ins {
   }
 }
 
+/* Progress: one column on phones; on desktop overview + week chart left, weak / details / share right,
+   so the skill bars keep a readable length. The reset button is never a full-width red bar there. */
+.progress-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.progress-reset {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+@media (min-width: 1024px) {
+  .progress-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 20px;
+  }
+  .progress-reset {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .progress-reset .btn {
+    flex: none;
+  }
+}
+
 /* Chip rows scroll sideways on phones; with room to spare they wrap, so nothing is cut off. */
 @media (min-width: 768px) {
   .chips.chips--scroll {

@@ -66,7 +66,8 @@ Korean either.
   headers. Keep it that way, or the browser reports auth errors as network errors.
 - The progress snapshot is opaque JSON (the frontend's `kp:progress:v1` object). The backend
   must not reshape it.
-- Commands: `cd backend && ./mvnw test`, `./mvnw spring-boot:run`. CI (`.github/workflows/backend.yml`) runs `./mvnw -B verify` on every PR (required check on `master`, so it has no path filter) and on pushes to `master` that touch `backend/`. Tests need no API key:
+- Commands: `cd backend && ./mvnw test`, `./mvnw spring-boot:run`. CI (`.github/workflows/backend.yml`) runs `./mvnw -B verify` on every PR (required check on `master`, so it has no path filter) and on pushes to `master` that touch `backend/`; it fetches the Maven distribution from `repo1.maven.org`
+  (`MVNW_REPOURL`) because `repo.maven.apache.org` failed from GitHub runners. Tests need no API key:
   `ClaudeProviderTest` runs the real SDK against a local fake HTTP server.
 
 ## Frontend ↔ backend rules
@@ -290,7 +291,8 @@ Korean either.
   every 10 s, paused while the mouse is over it, the tab is hidden, after any tap on the word, and from the start under
   `prefers-reduced-motion`; prev / pause-play / next buttons; the slide has a fixed min-height so the card never jumps). The six section cards carry an item count from the content files. Progress starts with
   an overview (`skillProgress`: items practiced at least once per skill, grammar included, `ProgressRing` + one bar per skill), then one
-  compact "Chi tiết" stats card. Helpers are pure in `src/practice/today.ts`.
+  compact "Chi tiết" stats card; from 1024px the page is two columns (`.progress-layout`: overview + week chart left,
+  weak items, details and share right) and the reset button sits at the right of the storage note, not full width. Helpers are pure in `src/practice/today.ts`.
 - "Lộ trình 4 tuần" (`PathCard` on Home, below the today card): `src/practice/path.ts` is pure and tested.
   `BASE_PATH` = 4 weeks of steps (`{ id, kind, topics }`: shadowing topics, scenario categories, interpret/message
   topics, numbers, meetings; labels in `vi.path.steps`, tested); `buildPath(role)` moves `ROLE_FIRST[role]` steps
@@ -399,7 +401,8 @@ Spec: `docs/custom-questions.md` (implemented). The learner pastes their own int
   line-art covers on the six Home cards (`Illustration.tsx`: inline SVG, `currentColor` strokes in the skill tone, `.art-*`
   token fills, a red cursor in each, no text). Across the app:
   flat white cards with hairline borders (`--shadow-sm: none`, radii 8/10/14), a `// 쉐도잉`-style kicker above each
-  top-level page title (`vi.kickers`, rendered by `Layout` for exact paths), `.section-title` as a `// ` mono comment,
+  top-level page title (`vi.kickers`, rendered by `Layout` for exact paths; pages that open with a back link
+  (`KICKER_IN_PAGE`: `/weak`, `/speaking/free`) render `PageKicker` themselves between the link and the title), `.section-title` as a `// ` mono comment,
   progress bars as a solid fill ending in a red cursor (hidden at 0%), the active nav tab marked by a red bar, counts
   in mono (`.count-badge`, `.chip span`, `.skill-count`, `.path-step-count`, `.score`). No gradients. Done, empty and
   not-found screens use `StatusPanel` / `NotFound` (수고하셨습니다 / 아직 없습니다 / 찾을 수 없습니다 + red cursor, then the

@@ -25,6 +25,20 @@ function isUnder(pathname: string, base: string): boolean {
 // Hub and list pages use the full width on desktop; practice pages keep a readable column.
 const WIDE_PAGES = ['/', '/speaking', '/scenarios', '/grammar', '/emails', '/custom', '/progress'];
 
+// Pages that open with a back link render their kicker themselves, between that link and the title.
+const KICKER_IN_PAGE = ['/weak', '/speaking/free'];
+
+/** The small "// 쉐도잉" line above a top-level page title (vi.kickers); nothing for other paths. */
+export function PageKicker({ path }: { path: string }) {
+  const kicker = vi.kickers[path];
+  if (!kicker) return null;
+  return (
+    <p className="page-kicker" lang="ko">
+      {kicker}
+    </p>
+  );
+}
+
 export function Layout() {
   // .main is the scroll container, so reset it when the route changes (or show the #id the link points at).
   const mainRef = useRef<HTMLElement>(null);
@@ -63,11 +77,7 @@ export function Layout() {
       <BackendBanner />
       <main className="main" ref={mainRef}>
         <div className={wide ? 'main-inner main-inner--wide' : 'main-inner'}>
-          {vi.kickers[pathname] && (
-            <p className="page-kicker" lang="ko">
-              {vi.kickers[pathname]}
-            </p>
-          )}
+          {!KICKER_IN_PAGE.includes(pathname) && <PageKicker path={pathname} />}
           <Outlet />
           {wide && <SiteFooter />}
         </div>

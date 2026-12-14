@@ -6,6 +6,9 @@ import { YOUTUBE_HANDLE, YOUTUBE_URL } from '../practice/social';
 /** Optional feedback form (e.g. a Google Form), set at build time; hidden when unset. */
 const FEEDBACK_URL = typeof import.meta.env.VITE_FEEDBACK_URL === 'string' ? import.meta.env.VITE_FEEDBACK_URL : '';
 
+/** Year for the copyright line, read once when the app loads. */
+const YEAR = new Date().getFullYear();
+
 /**
  * Footer of the hub pages: a short "about" (what the app is, that data stays on the device),
  * links to the full about/privacy page and settings, and the YouTube channel.
@@ -49,7 +52,7 @@ export function SiteFooter() {
         </section>
       </div>
       <p className="site-footer-bottom mono">
-        © {new Date().getFullYear()} {vi.appName} · {f.bottom}
+        © {YEAR} {vi.appName} · {f.bottom}
       </p>
     </footer>
   );

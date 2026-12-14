@@ -10,6 +10,7 @@ import { ShadowingCard } from '../components/ShadowingCard';
 import { SpeakPractice } from '../components/SpeakPractice';
 import { StatusPanel } from '../components/StatusPanel';
 import { useContent } from '../data/content';
+import { PageKicker } from '../components/Layout';
 import { vi } from '../i18n/vi';
 import { hangulItem } from '../practice/hangul';
 import { WEAK_LIMIT, weakKeys } from '../practice/weak';
@@ -205,7 +206,10 @@ export function WeakPage() {
       <Link to="/progress" className="back-link">
         ← {vi.common.back}
       </Link>
-      <h1>{vi.weak.title}</h1>
+      <div>
+        <PageKicker path="/weak" />
+        <h1>{vi.weak.title}</h1>
+      </div>
       {shadowing.status === 'ready' &&
       patterns.status === 'ready' &&
       scenarios.status === 'ready' &&

@@ -83,55 +83,62 @@ export function ProgressPage() {
     <div className="stack">
       <h1>{vi.progress.title}</h1>
 
-      {skills && <Overview skills={skills} />}
+      <div className="progress-layout">
+        <div className="stack progress-col">
+          {skills && <Overview skills={skills} />}
 
-      <section className="card stack-sm">
-        <h2>{vi.progress.week}</h2>
-        {week.some((d) => d.minutes > 0) ? (
-          <WeekChart days={week} />
-        ) : (
-          <p className="muted small">{vi.progress.weekEmpty}</p>
-        )}
-      </section>
-
-      <Link to="/weak" className="card card--link weak-cta">
-        <span className="card-icon">
-          <Icon name="target" />
-        </span>
-        <div>
-          <h2>{vi.weak.title}</h2>
-          <p className="muted">{weak > 0 ? vi.weak.count(weak) : vi.weak.none}</p>
+          <section className="card stack-sm">
+            <h2>{vi.progress.week}</h2>
+            {week.some((d) => d.minutes > 0) ? (
+              <WeekChart days={week} />
+            ) : (
+              <p className="muted small">{vi.progress.weekEmpty}</p>
+            )}
+          </section>
         </div>
-      </Link>
+        <div className="stack progress-col">
+          <Link to="/weak" className="card card--link weak-cta">
+            <span className="card-icon">
+              <Icon name="target" />
+            </span>
+            <div>
+              <h2>{vi.weak.title}</h2>
+              <p className="muted">{weak > 0 ? vi.weak.count(weak) : vi.weak.none}</p>
+            </div>
+          </Link>
 
-      {/* One compact card instead of a card per skill: per-skill coverage is in the overview. */}
-      <section className="card stack-sm">
-        <h2>{vi.progress.details}</h2>
-        <div className="stats stats--3">
-          <Stat label={vi.progress.streak} value={streak(progress.daily, today)} />
-          <Stat label={vi.progress.minutesTotal} value={recordMinutes} />
-          <Stat label={vi.progress.speakingWeek} value={speakingWeek} />
-          <Stat label={vi.progress.avgSpeakingScore} value={avgSpeaking} />
-          <Stat label={vi.progress.vocabDue} value={due} />
-          <Stat label={vi.progress.masteredShort} value={mastered} />
-          <Stat label={vi.progress.drillsDueShort} value={drillsDue} />
-          <Stat label={vi.progress.scenarioAvg} value={scenarioResults.length > 0 ? `${avg}%` : '–'} />
-          <Stat label={vi.progress.emailsDone} value={`${Object.keys(progress.emails).length}/${total(emails)}`} />
+          {/* One compact card instead of a card per skill: per-skill coverage is in the overview. */}
+          <section className="card stack-sm">
+            <h2>{vi.progress.details}</h2>
+            <div className="stats stats--3">
+              <Stat label={vi.progress.streak} value={streak(progress.daily, today)} />
+              <Stat label={vi.progress.minutesTotal} value={recordMinutes} />
+              <Stat label={vi.progress.speakingWeek} value={speakingWeek} />
+              <Stat label={vi.progress.avgSpeakingScore} value={avgSpeaking} />
+              <Stat label={vi.progress.vocabDue} value={due} />
+              <Stat label={vi.progress.masteredShort} value={mastered} />
+              <Stat label={vi.progress.drillsDueShort} value={drillsDue} />
+              <Stat label={vi.progress.scenarioAvg} value={scenarioResults.length > 0 ? `${avg}%` : '–'} />
+              <Stat label={vi.progress.emailsDone} value={`${Object.keys(progress.emails).length}/${total(emails)}`} />
+            </div>
+          </section>
+
+          {hasShareableProgress(stats) && <ShareSection {...stats} />}
         </div>
-      </section>
+      </div>
 
-      {hasShareableProgress(stats) && <ShareSection {...stats} />}
-
-      <p className="muted small">{vi.progress.storageNote}</p>
-      <button
-        type="button"
-        className="btn btn--ghost btn--danger"
-        onClick={() => {
-          if (window.confirm(vi.progress.resetConfirm)) resetProgress();
-        }}
-      >
-        {vi.progress.reset}
-      </button>
+      <div className="progress-reset">
+        <p className="muted small">{vi.progress.storageNote}</p>
+        <button
+          type="button"
+          className="btn btn--ghost btn--danger"
+          onClick={() => {
+            if (window.confirm(vi.progress.resetConfirm)) resetProgress();
+          }}
+        >
+          {vi.progress.reset}
+        </button>
+      </div>
     </div>
   );
 }
