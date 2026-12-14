@@ -167,7 +167,7 @@ function Conversation() {
             {isRecognitionSupported() && (
               <ListenButton
                 recognition={recognition}
-                label={vi.aiRoleplay.dictate}
+                label={vi.aiRoleplay.dictateLabel}
                 onStart={() => recognition.start((t) => setInput((prev) => (prev ? `${prev} ${t}` : t)))}
               />
             )}

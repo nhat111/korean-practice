@@ -401,8 +401,9 @@ Spec: `docs/custom-questions.md` (implemented). The learner pastes their own int
   flat white cards with hairline borders (`--shadow-sm: none`, radii 8/10/14), a `// 쉐도잉`-style kicker above each
   top-level page title (`vi.kickers`, rendered by `Layout` for exact paths), `.section-title` as a `// ` mono comment,
   progress bars as a solid fill ending in a red cursor (hidden at 0%), the active nav tab marked by a red bar, counts
-  in mono (`.count-badge`, `.chip span`, `.skill-count`, `.path-step-count`, `.score`). No gradients. Done and empty
-  screens use `StatusPanel` (수고하셨습니다 / 아직 없습니다 + red cursor, then the Vietnamese title/text/actions). No emoji in UI strings.
+  in mono (`.count-badge`, `.chip span`, `.skill-count`, `.path-step-count`, `.score`). No gradients. Done, empty and
+  not-found screens use `StatusPanel` / `NotFound` (수고하셨습니다 / 아직 없습니다 / 찾을 수 없습니다 + red cursor, then the
+  Vietnamese title/text/actions). Long card lists show `PAGE_SIZE` items with a "Xem thêm" button (scenarios). No emoji in UI strings.
 - Desktop: hub and list pages (`WIDE_PAGES` in `Layout.tsx`: Home, Speaking, Scenarios, Grammar, Emails, Custom,
   Progress) widen to 1080px from 1024px (`.main-inner--wide`); practice pages keep an 800px reading column. Card lists
   (`.list--cards`) go two columns, `.chips--scroll` rows wrap from 768px, and Home splits into two columns from 1180px

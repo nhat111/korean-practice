@@ -1,3 +1,4 @@
+import { Icon } from './Icon';
 import { useState } from 'react';
 import { checkEmail, type EmailCheckResponse } from '../api/client';
 import { vi } from '../i18n/vi';
@@ -36,7 +37,7 @@ export function AiEmailCheck({ exercise, text }: { exercise: EmailExercise; text
       <h3>{vi.aiEmail.title}</h3>
       <p className="muted small">{vi.aiEmail.help}</p>
       <button type="button" className="btn btn--ghost" onClick={() => void run()} disabled={loading || !text.trim()}>
-        {loading ? vi.aiEmail.checking : vi.aiEmail.check}
+        <Icon name="bot" size={18} /> {loading ? vi.aiEmail.checking : vi.aiEmail.check}
       </button>
       {error && <p className="error">{error}</p>}
       {result && (

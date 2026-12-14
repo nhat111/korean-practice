@@ -1,3 +1,4 @@
+import { Hint } from './Hint';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import { vi } from '../i18n/vi';
@@ -46,7 +47,7 @@ export function ScenarioTurnDrill({
           {showHint ? vi.scenarios.hideHint : vi.scenarios.showHint}
         </button>
       </div>
-      {showHint && <p className="hint">💡 {t.hint}</p>}
+      {showHint && <Hint text={t.hint} />}
       {revealed ? (
         <div className="model">
           <h3>{vi.scenarios.modelAnswer}</h3>

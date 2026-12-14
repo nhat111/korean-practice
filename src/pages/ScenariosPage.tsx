@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { ContentGate } from '../components/ContentGate';
 import { Icon } from '../components/Icon';
@@ -170,29 +171,49 @@ function ScenarioList({ items }: { items: Scenario[] }) {
       {shown.length === 0 ? (
         <p className="muted center">{vi.scenarios.noResults}</p>
       ) : (
-        <ul className="list list--cards">
-          {shown.map((s) => {
-            const result = progress.scenarios[s.id];
-            return (
-              <li key={s.id}>
-                <Link to={`/scenarios/${s.id}`} className="card card--link">
-                  <h2>{s.title}</h2>
-                  <p lang="ko" className="ko-sub">
-                    {s.titleKo}
-                  </p>
-                  <p className="muted">{s.description}</p>
-                  <div className="meta">
-                    <span className="badge">{categoryLabel(s.category)}</span>
-                    <span className="badge">{vi.scenarios.turns(s.turns.length)}</span>
-                    <span className={result ? 'badge badge--ok' : 'badge'}>
-                      {result ? vi.scenarios.best(result.bestScore, result.totalTurns) : vi.scenarios.notPlayed}
-                    </span>
-                  </div>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
+        <ScenarioCards key={JSON.stringify(query)} items={shown} />
+      )}
+    </>
+  );
+}
+
+/** Cards shown per "Xem thêm" step: 150+ cards at once make the list slow to scan on a phone. */
+const PAGE_SIZE = 20;
+
+/** Remounted (via `key`) when the filters change, so the list starts at one page again. */
+function ScenarioCards({ items }: { items: Scenario[] }) {
+  const progress = useProgress();
+  const [limit, setLimit] = useState(PAGE_SIZE);
+  const rest = items.length - limit;
+  return (
+    <>
+      <ul className="list list--cards">
+        {items.slice(0, limit).map((s) => {
+          const result = progress.scenarios[s.id];
+          return (
+            <li key={s.id}>
+              <Link to={`/scenarios/${s.id}`} className="card card--link">
+                <h2>{s.title}</h2>
+                <p lang="ko" className="ko-sub">
+                  {s.titleKo}
+                </p>
+                <p className="muted clamp-2">{s.description}</p>
+                <div className="meta">
+                  <span className="badge">{categoryLabel(s.category)}</span>
+                  <span className="badge">{vi.scenarios.turns(s.turns.length)}</span>
+                  <span className={result ? 'badge badge--ok' : 'badge'}>
+                    {result ? vi.scenarios.best(result.bestScore, result.totalTurns) : vi.scenarios.notPlayed}
+                  </span>
+                </div>
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+      {rest > 0 && (
+        <button type="button" className="btn btn--ghost" onClick={() => setLimit((n) => n + PAGE_SIZE)}>
+          {vi.scenarios.showMore(Math.min(rest, PAGE_SIZE), rest)}
+        </button>
       )}
     </>
   );

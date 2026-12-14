@@ -1,3 +1,4 @@
+import { Icon } from './Icon';
 import { vi } from '../i18n/vi';
 import { isSpeechSupported, speakKorean } from '../speech';
 import { SPEED_SAMPLE } from '../speaking/audioKey';
@@ -23,7 +24,7 @@ export function SpeedControl() {
       </label>
       {isSpeechSupported() && (
         <button type="button" className="link-btn small" onClick={() => void speakKorean(SPEED_SAMPLE)}>
-          {vi.voice.test}
+          <Icon name="play" size={14} /> {vi.voice.test}
         </button>
       )}
     </div>
