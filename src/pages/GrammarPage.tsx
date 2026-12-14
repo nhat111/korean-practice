@@ -3,7 +3,7 @@ import { ContentGate } from '../components/ContentGate';
 import { GrammarQuiz } from '../components/GrammarQuiz';
 import { ReportButton } from '../components/ReportButton';
 import { KoreanLine } from '../components/SpeakButton';
-import { StatusPanel } from '../components/StatusPanel';
+import { NotFound, StatusPanel } from '../components/StatusPanel';
 import { useContent } from '../data/content';
 import { vi } from '../i18n/vi';
 import { GRAMMAR_GROUPS, srsKey } from '../practice/decks';
@@ -89,7 +89,7 @@ export function GrammarLessonPage() {
       <ContentGate state={state}>
         {(items) => {
           const i = items.findIndex((l) => l.id === id);
-          if (i < 0) return <p className="muted">{vi.common.notFound}</p>;
+          if (i < 0) return <NotFound />;
           return (
             <GrammarLessonView
               key={items[i].id}

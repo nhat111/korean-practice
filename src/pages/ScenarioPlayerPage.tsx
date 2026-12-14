@@ -2,12 +2,14 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router';
 import { ComparisonView } from '../components/ComparisonView';
 import { ContentGate } from '../components/ContentGate';
+import { Hint } from '../components/Hint';
 import { Icon } from '../components/Icon';
 import { RatingButtons } from '../components/SpeakPractice';
 import { KoreanLine } from '../components/SpeakButton';
 import { ReportButton } from '../components/ReportButton';
 import { VoiceAnswer } from '../components/VoiceAnswer';
 import { useContent } from '../data/content';
+import { NotFound } from '../components/StatusPanel';
 import { vi } from '../i18n/vi';
 import { gradeFor, srsKey } from '../practice/decks';
 import { scenarioPartner, startTurnFrom } from '../practice/scenarioPlay';
@@ -40,7 +42,7 @@ export function ScenarioPlayerPage() {
       <ContentGate state={state}>
         {(items) => {
           const scenario = items.find((s) => s.id === id);
-          if (!scenario) return <p className="muted">{vi.common.notFound}</p>;
+          if (!scenario) return <NotFound />;
           return (
             <ScenarioPlayer
               key={scenario.id}
@@ -201,11 +203,11 @@ function ScenarioPlayer({ scenario, initialTurn }: { scenario: Scenario; initial
               aria-pressed={voiceOn}
               onClick={toggleVoice}
             >
-              {vi.speaking.voiceRoleplay}
+              <Icon name="mic" size={18} /> {vi.speaking.voiceRoleplay}
             </button>
             {!(voiceOn && timed) && (
               <button type="button" className="btn btn--ghost voice-toggle" onClick={startContinuous}>
-                {vi.scenarioSpeak.continuous}
+                <Icon name="play" size={18} /> {vi.scenarioSpeak.continuous}
               </button>
             )}
           </div>
@@ -254,10 +256,10 @@ function ScenarioPlayer({ scenario, initialTurn }: { scenario: Scenario; initial
               className="link-btn"
               onClick={() => void speakKorean(turn.client)}
             >
-              {vi.speaking.replayClient}
+              <Icon name="volume" size={18} /> {vi.speaking.replayClient}
             </button>
           )}
-          {showHint && <p className="hint">💡 {turn.hint}</p>}
+          {showHint && <Hint text={turn.hint} />}
 
           {pending === null && (
             <>

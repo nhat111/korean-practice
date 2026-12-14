@@ -4,6 +4,7 @@ import { AiEmailCheck } from '../components/AiEmailCheck';
 import { ContentGate } from '../components/ContentGate';
 import { SpeakButton } from '../components/SpeakButton';
 import { useContent } from '../data/content';
+import { NotFound } from '../components/StatusPanel';
 import { vi } from '../i18n/vi';
 import { saveEmailDone } from '../storage/progress';
 import type { EmailCorrection, EmailExercise } from '../types';
@@ -20,7 +21,7 @@ export function EmailExercisePage() {
       <ContentGate state={state}>
         {(items) => {
           const exercise = items.find((e) => e.id === id);
-          if (!exercise) return <p className="muted">{vi.common.notFound}</p>;
+          if (!exercise) return <NotFound />;
           return <EmailExerciseView key={exercise.id} exercise={exercise} />;
         }}
       </ContentGate>

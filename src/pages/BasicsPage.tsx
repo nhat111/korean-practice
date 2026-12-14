@@ -7,7 +7,7 @@ import { ListenPlayer } from '../components/ListenPlayer';
 import { ReportButton } from '../components/ReportButton';
 import { KoreanLine } from '../components/SpeakButton';
 import { SpeakPractice } from '../components/SpeakPractice';
-import { StatusPanel } from '../components/StatusPanel';
+import { NotFound, StatusPanel } from '../components/StatusPanel';
 import { useContent } from '../data/content';
 import { vi } from '../i18n/vi';
 import { basicProgress, basicQuestions } from '../practice/basics';
@@ -29,7 +29,7 @@ export function BasicsPage() {
       </header>
       <Link to="/hangul" className="card card--link suggest-card">
         <span className="card-icon card-icon--blue">
-          <Icon name="languages" />
+          <Icon name="type" />
         </span>
         <div>
           <h2>{vi.hangul.title}</h2>
@@ -118,7 +118,7 @@ export function BasicLessonPage() {
       <ContentGate state={state}>
         {(items) => {
           const i = items.findIndex((l) => l.id === id);
-          if (i < 0) return <p className="muted">{vi.common.notFound}</p>;
+          if (i < 0) return <NotFound />;
           return <BasicLessonView key={items[i].id} lesson={items[i]} next={items[i + 1]} />;
         }}
       </ContentGate>

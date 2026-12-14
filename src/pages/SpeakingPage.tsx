@@ -26,7 +26,7 @@ function vocabLines(items: VocabItem[]): SpeakingLine[] {
 
 /** Hub cards, coloured like the matching home sections. */
 const DRILLS = [
-  { to: '/hangul', icon: 'languages', tone: 'blue', title: vi.hangul.title, desc: vi.hangul.card },
+  { to: '/hangul', icon: 'type', tone: 'blue', title: vi.hangul.title, desc: vi.hangul.card },
   { to: '/basics', icon: 'book', tone: 'blue', title: vi.basics.title, desc: vi.basics.card },
   { to: '/shadowing', icon: 'waves', tone: 'blue', title: vi.shadowing.title, desc: vi.home.cards.shadowing },
   { to: '/patterns', icon: 'puzzle', tone: 'amber', title: vi.patterns.title, desc: vi.speaking.patternsDesc },
@@ -155,7 +155,7 @@ function LinePicker({ lines }: { lines: SpeakingLine[] }) {
         </button>
       </div>
       <button type="button" className="link-btn" onClick={random}>
-        🔀 {vi.speaking.random}
+        <Icon name="shuffle" size={18} /> {vi.speaking.random}
       </button>
       {/* Remount per line so recordings and results reset. */}
       <SpeakingDrill key={line.source} line={line} />
@@ -175,7 +175,7 @@ function History() {
   const { speaking } = useProgress();
   return (
     <section className="stack-sm">
-      <h2>{vi.speaking.history}</h2>
+      <h2 className="section-title">{vi.speaking.history}</h2>
       {speaking.length === 0 ? (
         <p className="muted">{vi.speaking.noHistory}</p>
       ) : (
@@ -189,7 +189,7 @@ function History() {
               <p lang="ko">{a.target}</p>
               {a.transcript && (
                 <p lang="ko" className="muted small">
-                  🎤 {a.transcript}
+                  {vi.speaking.transcript}: {a.transcript}
                 </p>
               )}
               <strong>{attemptResult(a)}</strong>

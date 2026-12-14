@@ -6,7 +6,7 @@ import { ListenChoice } from '../components/ListenChoice';
 import { ListenPlayer } from '../components/ListenPlayer';
 import { ReportButton } from '../components/ReportButton';
 import { SpeakButton } from '../components/SpeakButton';
-import { StatusPanel } from '../components/StatusPanel';
+import { NotFound, StatusPanel } from '../components/StatusPanel';
 import { useContent } from '../data/content';
 import { vi } from '../i18n/vi';
 import {
@@ -161,7 +161,7 @@ export function HangulLessonPage() {
       <ContentGate state={state}>
         {(items) => {
           const i = items.findIndex((l) => l.id === id);
-          if (i < 0) return <p className="muted">{vi.common.notFound}</p>;
+          if (i < 0) return <NotFound />;
           return <LessonView key={items[i].id} lesson={items[i]} next={items[i + 1]} />;
         }}
       </ContentGate>

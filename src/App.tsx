@@ -1,5 +1,6 @@
-import { Link, Navigate, Route, Routes } from 'react-router';
+import { Navigate, Route, Routes } from 'react-router';
 import { Layout } from './components/Layout';
+import { NotFound } from './components/StatusPanel';
 import { vi } from './i18n/vi';
 import { AboutPage } from './pages/AboutPage';
 import { AiRoleplayPage } from './pages/AiRoleplayPage';
@@ -66,14 +67,7 @@ export function App() {
         <Route path="ai-roleplay" element={<AiRoleplayPage />} />
         <Route
           path="*"
-          element={
-            <div className="card center stack-sm">
-              <p>{vi.common.notFound}</p>
-              <Link to="/" className="btn">
-                {vi.nav.home}
-              </Link>
-            </div>
-          }
+          element={<NotFound to="/" label={vi.nav.home} />}
         />
       </Route>
     </Routes>

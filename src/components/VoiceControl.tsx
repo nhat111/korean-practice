@@ -1,3 +1,4 @@
+import { Icon } from './Icon';
 import { vi } from '../i18n/vi';
 import { VOICE_SAMPLE as SAMPLE } from '../speaking/audioKey';
 import { guessGender, isSpeechSupported, speakKorean, useKoreanVoices } from '../speech';
@@ -60,7 +61,7 @@ export function VoiceControl() {
         <span>{vi.voice.deep}</span>
       </label>
       <button type="button" className="btn btn--ghost" onClick={() => void speakKorean(SAMPLE)}>
-        {vi.voice.test}
+        <Icon name="volume" size={18} /> {vi.voice.test}
       </button>
       {voices.length > 0 && (
         <details className="voice-debug">
@@ -82,7 +83,7 @@ export function VoiceControl() {
                   aria-label={`${vi.voice.test} ${v.name}`}
                   onClick={() => void speakKorean(SAMPLE, undefined, v.voiceURI)}
                 >
-                  ▶
+                  <Icon name="play" size={18} />
                 </button>
               </li>
             ))}

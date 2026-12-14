@@ -1,9 +1,11 @@
+import { Icon } from '../components/Icon';
 import { useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router';
 import { ComparisonView } from '../components/ComparisonView';
 import { VoiceAnswer } from '../components/VoiceAnswer';
 import type { CustomItem } from '../custom/items';
 import { bestScore, customSource, isWeak } from '../custom/score';
+import { NotFound } from '../components/StatusPanel';
 import { vi } from '../i18n/vi';
 import { isSpeechSupported, speakKorean } from '../speech';
 import { compareAnswer, type Comparison } from '../speaking/compare';
@@ -31,12 +33,7 @@ export function CustomPracticePage() {
   const item = items.find((i) => i.id === id);
   if (!item) {
     return (
-      <div className="card center stack-sm">
-        <p>{vi.common.notFound}</p>
-        <Link to="/custom" className="btn">
-          {vi.custom.backToList}
-        </Link>
-      </div>
+      <NotFound to="/custom" label={vi.custom.backToList} />
     );
   }
 
@@ -126,7 +123,7 @@ function Practice({ item }: { item: CustomItem }) {
         </p>
         {isSpeechSupported() && (
           <button type="button" className="btn btn--ghost" onClick={() => void speakKorean(item.q)}>
-            {vi.custom.listenQuestion}
+            <Icon name="volume" size={18} /> {vi.custom.listenQuestion}
           </button>
         )}
       </section>
@@ -194,7 +191,7 @@ function Practice({ item }: { item: CustomItem }) {
           <div className="row">
             {isSpeechSupported() && (
               <button type="button" className="btn btn--ghost" onClick={() => void speakKorean(item.a)}>
-                {vi.speaking.listen}
+                <Icon name="volume" size={18} /> {vi.speaking.listen}
               </button>
             )}
             <button type="button" className="btn" onClick={retry}>
