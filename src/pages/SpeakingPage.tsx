@@ -5,6 +5,7 @@ import { ContentGate } from '../components/ContentGate';
 import { SpeakingDrill, type SpeakingLine } from '../components/SpeakingDrill';
 import { StatusPanel } from '../components/StatusPanel';
 import { useContent } from '../data/content';
+import { PageKicker } from '../components/Layout';
 import { vi } from '../i18n/vi';
 import { isSpeechSupported } from '../speech';
 import { isRecognitionSupported } from '../speaking/recognition';
@@ -68,7 +69,10 @@ export function SpeakingFreePage() {
       <Link to="/speaking" className="back-link">
         {vi.speaking.backToHub}
       </Link>
-      <h1>{vi.speaking.freeTitle}</h1>
+      <div>
+        <PageKicker path="/speaking/free" />
+        <h1>{vi.speaking.freeTitle}</h1>
+      </div>
       <div className="segmented" role="tablist">
         {(['scenarios', 'vocab'] as const).map((s) => (
           <button
