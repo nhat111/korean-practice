@@ -1172,6 +1172,16 @@ export const vi = {
     eventTitle: 'KoDevTalk: luyện nói tiếng Hàn',
     eventDetails: 'Đến giờ luyện rồi! Mở buổi luyện hôm nay:',
   },
+  footer: {
+    aboutTitle: 'Giới thiệu',
+    about: 'Luyện tiếng Hàn công sở cho người Việt làm việc với người Hàn: chào hỏi, báo cáo tiến độ, hỏi spec, báo bug, họp, email và tin nhắn.',
+    privacy: 'Dự án cá nhân, miễn phí, không quảng cáo, không cần tài khoản. Tiến độ chỉ lưu trên máy của bạn.',
+    linksTitle: 'Thông tin',
+    settings: 'Cài đặt',
+    videoTitle: 'Video ngắn',
+    video: 'Mỗi ngày một tình huống 1 phút: nghe người Hàn nói, đoán cách đáp.',
+    bottom: 'phi thương mại',
+  },
   about: {
     title: 'Giới thiệu & quyền riêng tư',
     link: 'Giới thiệu & quyền riêng tư',
