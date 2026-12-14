@@ -48,12 +48,6 @@ const RECIPE_ICONS: Record<RecipeKind, IconName> = {
 /** Words the Home vocab card rotates through each day. */
 const WORDS_PER_DAY = 20;
 
-/** Optional feedback form (e.g. a Google Form), set at build time; hidden when unset. */
-const FEEDBACK_URL: string | undefined =
-  typeof import.meta.env.VITE_FEEDBACK_URL === 'string' && import.meta.env.VITE_FEEDBACK_URL
-    ? import.meta.env.VITE_FEEDBACK_URL
-    : undefined;
-
 /** "Gợi ý cho bạn" per role from the welcome screen. */
 const SUGGESTIONS: Record<Role, { to: string; icon: IconName }> = {
   dev: { to: '/shadowing?topic=tech', icon: 'waves' },
@@ -187,8 +181,6 @@ export function HomePage() {
           )}
         </section>
         <PathCard />
-      </div>
-      <div className="stack home-col">
         {suggestion && prefs.profile && (
           <Link to={suggestion.to} className="card card--link suggest-card">
             <span className="card-icon">
@@ -200,6 +192,17 @@ export function HomePage() {
             </div>
           </Link>
         )}
+        <Link to="/shadowing?topic=survival" className="card card--link survival-card">
+          <span className="card-icon">
+            <Icon name="lifebuoy" />
+          </span>
+          <div>
+            <h2>{vi.home.survivalTitle}</h2>
+            <p className="muted">{vi.home.survivalDesc}</p>
+          </div>
+        </Link>
+      </div>
+      <div className="stack home-col">
         {weak > 0 && (
           <Link to="/weak" className="card card--link weak-cta">
             <span className="card-icon">
@@ -213,30 +216,11 @@ export function HomePage() {
         )}
         {words.length > 0 && <WordRotator words={words} />}
         <InstallHint />
-        <Link to="/shadowing?topic=survival" className="card card--link survival-card">
-          <span className="card-icon">
-            <Icon name="lifebuoy" />
-          </span>
-          <div>
-            <h2>{vi.home.survivalTitle}</h2>
-            <p className="muted">{vi.home.survivalDesc}</p>
-          </div>
-        </Link>
         <h2 className="section-title">{vi.home.practice}</h2>
         <div className="grid grid--wide-3">
           {sections.map((s) => (
             <SectionCard key={s.to} section={s} />
           ))}
-        </div>
-        <div className="home-footer">
-          {FEEDBACK_URL && (
-            <a href={FEEDBACK_URL} target="_blank" rel="noreferrer" className="link-btn small">
-              {vi.growth.feedback}
-            </a>
-          )}
-          <Link to="/about" className="link-btn small">
-            {vi.about.link}
-          </Link>
         </div>
       </div>
     </div>

@@ -3,6 +3,7 @@ import { Link, Outlet, useLocation } from 'react-router';
 import { BackendBanner } from './BackendBanner';
 import { DomainMoveBanner } from './DomainMoveBanner';
 import { Icon, type IconName } from './Icon';
+import { SiteFooter } from './SiteFooter';
 import { UpdateBanner } from './UpdateBanner';
 import { vi } from '../i18n/vi';
 import { canonicalUrl, pageTitle } from '../seo/title';
@@ -38,6 +39,8 @@ export function Layout() {
     document.querySelector('link[rel="canonical"]')?.setAttribute('href', canonicalUrl(__SITE_URL__, pathname));
   }, [pathname]);
 
+  const wide = WIDE_PAGES.includes(pathname);
+
   return (
     <div className="app">
       <header className="topbar">
@@ -59,13 +62,14 @@ export function Layout() {
       <UpdateBanner />
       <BackendBanner />
       <main className="main" ref={mainRef}>
-        <div className={WIDE_PAGES.includes(pathname) ? 'main-inner main-inner--wide' : 'main-inner'}>
+        <div className={wide ? 'main-inner main-inner--wide' : 'main-inner'}>
           {vi.kickers[pathname] && (
             <p className="page-kicker" lang="ko">
               {vi.kickers[pathname]}
             </p>
           )}
           <Outlet />
+          {wide && <SiteFooter />}
         </div>
       </main>
       <nav className="bottom-nav" aria-label="Điều hướng chính">

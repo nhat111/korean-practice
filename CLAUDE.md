@@ -407,7 +407,9 @@ Spec: `docs/custom-questions.md` (implemented). The learner pastes their own int
 - Desktop: hub and list pages (`WIDE_PAGES` in `Layout.tsx`: Home, Speaking, Scenarios, Grammar, Emails, Custom,
   Progress) widen to 1080px from 1024px (`.main-inner--wide`); practice pages keep an 800px reading column. Card lists
   (`.list--cards`) go two columns, `.chips--scroll` rows wrap from 768px, and Home splits into two columns from 1180px
-  (`.home-layout`: hero, today and path left; everything else right).
+  (`.home-layout`: hero, today, path, "Gợi ý cho bạn" and "Câu cứu nguy" left; weak items, words and the six cards right).
+  Hub pages (`WIDE_PAGES`) end with `SiteFooter` (rendered by `Layout`): a short about (`vi.footer`), links to `/about` and
+  Settings (+ feedback when set) and the YouTube button (`youtube` icon, `src/practice/social.ts`); three columns from 768px.
 - Bottom nav has 5 tabs (a left sidebar from 1024px, CSS only) (Trang chủ, Nói & nghe, Hội thoại, Từ vựng, Tiến độ; `NAV` in `Layout.tsx`).
   Each tab also lights up for related pages (`also`: shadowing/patterns, custom/emails, grammar).
   Pages without a tab need an entry from Home or a tab page; don't add a sixth tab. Home keeps six entry cards
@@ -539,7 +541,7 @@ or audio.
     numbers from `shareStats` (`src/practice/share.ts`, pure, tested). Web Share with the file where `navigator.canShare`
     allows it, otherwise a download link. Drawn on the device; nothing is uploaded.
   - `VITE_FEEDBACK_URL` (optional, e.g. a Google Form) shows a "Góp ý" link on Home, in Settings and on `/about`.
-  - `/about` (`AboutPage`, "Giới thiệu & quyền riêng tư", linked from the bottom of Home and from Settings): what the
+  - `/about` (`AboutPage`, "Giới thiệu & quyền riêng tư", linked from `SiteFooter` and from Settings): what the
     app is, who makes it, what happens to the learner's data (`vi.about.data`), credits; optional `VITE_CONTACT_EMAIL`.
     It is a personal, non-commercial project: no "Bộ Công Thương" badge (that needs a registered business and a
     notified sales website). **Keep `vi.about.data` true**: update it whenever the app sends data somewhere new.
