@@ -1128,6 +1128,11 @@ export const vi = {
     backup: 'Sao lưu tiến độ',
     open: 'Mở địa chỉ mới',
   },
+  // A page whose code failed to load (offline after a deploy) or crashed (PageBoundary).
+  pageError: {
+    title: 'Không mở được trang này',
+    text: 'Có thể đang mất mạng hoặc app vừa có bản mới. Hãy tải lại trang; tiến độ của bạn vẫn được giữ nguyên.',
+  },
   update: {
     message: 'Đã có phiên bản mới (nội dung, tính năng).',
     reload: 'Tải lại',

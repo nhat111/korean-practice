@@ -3,6 +3,7 @@ import { Link, Outlet, useLocation } from 'react-router';
 import { BackendBanner } from './BackendBanner';
 import { DomainMoveBanner } from './DomainMoveBanner';
 import { Icon, type IconName } from './Icon';
+import { PageBoundary } from './PageBoundary';
 import { SiteFooter } from './SiteFooter';
 import { UpdateBanner } from './UpdateBanner';
 import { vi } from '../i18n/vi';
@@ -78,7 +79,9 @@ export function Layout() {
       <main className="main" ref={mainRef}>
         <div className={wide ? 'main-inner main-inner--wide' : 'main-inner'}>
           {!KICKER_IN_PAGE.includes(pathname) && <PageKicker path={pathname} />}
-          <Outlet />
+          <PageBoundary key={pathname}>
+            <Outlet />
+          </PageBoundary>
           {wide && <SiteFooter />}
         </div>
       </main>
