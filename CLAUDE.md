@@ -66,8 +66,9 @@ Korean either.
   headers. Keep it that way, or the browser reports auth errors as network errors.
 - The progress snapshot is opaque JSON (the frontend's `kp:progress:v1` object). The backend
   must not reshape it.
-- Commands: `cd backend && ./mvnw test`, `./mvnw spring-boot:run`. CI (`.github/workflows/backend.yml`) runs `./mvnw -B verify` on every PR (required check on `master`, so it has no path filter) and on pushes to `master` that touch `backend/`; it fetches the Maven distribution from `repo1.maven.org`
-  (`MVNW_REPOURL`) because `repo.maven.apache.org` failed from GitHub runners. Tests need no API key:
+- Commands: `cd backend && ./mvnw test`, `./mvnw spring-boot:run`. CI (`.github/workflows/backend.yml`) runs `./mvnw -B verify` on every PR (required check on `master`, so it has no path filter) and on pushes to `master` that touch `backend/`; it caches the wrapper's Maven
+  distribution (`~/.m2/wrapper`) and on a miss downloads it with retries, alternating `repo1.maven.org` and
+  `repo.maven.apache.org` (`MVNW_REPOURL`), because Maven Central has answered GitHub runners with 429 / failed fetches. Tests need no API key:
   `ClaudeProviderTest` runs the real SDK against a local fake HTTP server.
 
 ## Frontend ↔ backend rules
