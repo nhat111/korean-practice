@@ -102,7 +102,8 @@ Korean either.
 │   ├── speaking/         # compare.ts (answer similarity, syllable diff), josa.ts (은/는 by batchim), recognition.ts, recorder.ts
 │   ├── api/              # client.ts: the ONLY module that calls the backend; messages.ts
 │   ├── i18n/vi.ts        # Vietnamese UI strings
-│   └── main.tsx, App.tsx # Router setup (react-router, BrowserRouter)
+│   ├── lazyPage.ts       # Route-level code splitting (one reload when a chunk is gone after a deploy; guard in reloadGuard.ts)
+│   └── main.tsx, App.tsx # Router setup (react-router, BrowserRouter); Home eager, every other page lazy
 ├── backend/              # Optional Spring Boot 3 / Java 21 service (see backend/README.md)
 ├── render.yaml           # Render Blueprint for backend/
 ├── public/manifest.webmanifest, public/icons/   # PWA manifest + icons
@@ -489,7 +490,12 @@ or audio.
 - **PWA / offline**: `pwaPlugin` in `vite.config.ts` writes `dist/sw.js` after each build
   with every built file in the precache list and a content-hash version. Navigations are
   network-first with an offline fallback to `index.html`, and other precached files are
-  cache-first. The service worker is registered only in production builds
+  cache-first. Pages are split per route (`lazyPage` in `App.tsx`; only Home is in the main chunk), and the
+  page chunks are in that precache list, so an installed app still opens every page offline. `Layout` wraps the
+  page in `PageBoundary` (Suspense with the loading line + an error panel, keyed by path). A tab opened before a
+  deploy imports chunk names the new deployment no longer serves: `lazyPage` then reloads once (time in
+  sessionStorage `kp:chunk-reload`, not retried within 30 s, `src/reloadGuard.ts`) and otherwise shows the panel.
+  The service worker is registered only in production builds
   (`src/registerSW.ts`). When a new worker takes over a page that already had one
   (`controllerchange`), `UpdateBanner` asks the user to reload; the app also calls
   `registration.update()` whenever it returns to the foreground. The service worker alone can miss a deploy (hard
