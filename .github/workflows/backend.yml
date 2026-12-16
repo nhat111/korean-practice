@@ -36,9 +36,21 @@ jobs:
           java-version: '21'
           cache: maven
           cache-dependency-path: backend/pom.xml
-      # Fetch the Maven distribution from repo1.maven.org (the same Maven Central): the default
-      # repo.maven.apache.org host has failed from GitHub runners ("wget: Failed to fetch").
+      # The wrapper downloads Maven itself on every run, and Maven Central has answered that
+      # download with "429 Too Many Requests" (and earlier "wget: Failed to fetch") from GitHub
+      # runners. Cache the unpacked distribution, and on a miss retry with backoff, alternating
+      # between the two Central hosts.
+      - uses: actions/cache@v4
+        with:
+          path: ~/.m2/wrapper
+          key: maven-wrapper-${{ hashFiles('backend/.mvn/wrapper/maven-wrapper.properties') }}
+      - name: Download Maven (wrapper)
+        run: |
+          for i in 1 2 3 4 5; do
+            if [ $((i % 2)) -eq 1 ]; then repo=https://repo1.maven.org/maven2; else repo=https://repo.maven.apache.org/maven2; fi
+            MVNW_REPOURL=$repo ./mvnw -B -v && exit 0
+            echo "Maven download failed (attempt $i, $repo), retrying in $((i * 15)) s"
+            sleep $((i * 15))
+          done
+          exit 1
       - run: ./mvnw -B verify
-        env:
-          MVNW_REPOURL: https://repo1.maven.org/maven2
-          MVNW_VERBOSE: true
